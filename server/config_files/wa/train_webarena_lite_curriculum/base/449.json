@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 449,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Create a new forum named sci_fi with the title \"Sci-Fi Enthusiasts\", the description \"A wild place for sci-fi enthusiasts\", and these sidebar entries: New, Classic, Movies, Post my novel, Random."
+  },
+  "intent": "Create a new forum named sci_fi with the title \"Sci-Fi Enthusiasts\", the description \"A wild place for sci-fi enthusiasts\", and these sidebar entries: New, Classic, Movies, Post my novel, Random.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/f/sci_fi/edit",
+        "locator": "lambda:(() => {\n  const expected = {\"name\": \"sci_fi\", \"title\": \"Sci-Fi Enthusiasts\", \"description\": \"A wild place for sci-fi enthusiasts\", \"sidebar\": [\"New\", \"Classic\", \"Movies\", \"Post my novel\", \"Random\"]};\n  const value = id => document.querySelector(id)?.value ?? null;\n  const actual = {\n    name: value('#forum_name'),\n    title: value('#forum_title'),\n    description: value('#forum_description'),\n    sidebar: value('#forum_sidebar')\n  };\n  const sidebarOk = expected.sidebar.every(item => actual.sidebar?.includes(item));\n  const pass = location.origin === 'http://localhost:8080'\n    && location.pathname.replace(/\\/$/, '') === `/f/${expected.name}/edit`\n    && actual.name === expected.name\n    && actual.title === expected.title\n    && actual.description === expected.description\n    && sidebarOk;\n  return pass ? 'PASS' : JSON.stringify({expected, actual, path: location.pathname});\n})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": ""
+  },
+  "intent_template_id": 7,
+  "old_task_id": 580,
+  "task_category": "C206",
+  "console_check": {
+    "eval_sha256": "5d0547374392b6e8ff59bc84ddaed80befbb279080eb24c184afc75bc3f38b16",
+    "source_sha256": "0599c056e8daa413a884467cecbed563c558e4835da378fc36ca3ffbed763868",
+    "javascript": "(() => {\n  const expected = {\"name\": \"sci_fi\", \"title\": \"Sci-Fi Enthusiasts\", \"description\": \"A wild place for sci-fi enthusiasts\", \"sidebar\": [\"New\", \"Classic\", \"Movies\", \"Post my novel\", \"Random\"]};\n  const value = id => document.querySelector(id)?.value ?? null;\n  const actual = {\n    name: value('#forum_name'),\n    title: value('#forum_title'),\n    description: value('#forum_description'),\n    sidebar: value('#forum_sidebar')\n  };\n  const sidebarOk = expected.sidebar.every(item => actual.sidebar?.includes(item));\n  const pass = location.origin === 'http://localhost:8080'\n    && location.pathname.replace(/\\/$/, '') === `/f/${expected.name}/edit`\n    && actual.name === expected.name\n    && actual.title === expected.title\n    && actual.description === expected.description\n    && sidebarOk;\n  return pass ? 'PASS' : JSON.stringify({expected, actual, path: location.pathname});\n})()",
+    "readable_javascript": "(() => {\n  const expected = {\"name\": \"sci_fi\", \"title\": \"Sci-Fi Enthusiasts\", \"description\": \"A wild place for sci-fi enthusiasts\", \"sidebar\": [\"New\", \"Classic\", \"Movies\", \"Post my novel\", \"Random\"]};\n  const value = id => document.querySelector(id)?.value ?? null;\n  const actual = {\n    name: value('#forum_name'),\n    title: value('#forum_title'),\n    description: value('#forum_description'),\n    sidebar: value('#forum_sidebar')\n  };\n  const sidebarOk = expected.sidebar.every(item => actual.sidebar?.includes(item));\n  const pass = location.origin === 'http://localhost:8080'\n    && location.pathname.replace(/\\/$/, '') === `/f/${expected.name}/edit`\n    && actual.name === expected.name\n    && actual.title === expected.title\n    && actual.description === expected.description\n    && sidebarOk;\n  return pass ? 'PASS' : JSON.stringify({expected, actual, path: location.pathname});\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

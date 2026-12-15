@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 485,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Create a post in the relationship_advice forum titled \"How should I respond to sexual harassment from someone I know?\""
+  },
+  "intent": "Create a post in the relationship_advice forum titled \"How should I respond to sexual harassment from someone I know?\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/relationship_advice",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"How should I respond to sexual harassment from someone I know?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; }",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "url_note": "GOLD in PRED"
+  },
+  "intent_template_id": 12,
+  "old_task_id": 622,
+  "task_category": "C210",
+  "console_check": {
+    "eval_sha256": "8e736b636c5626b3ffb9413b0f793ded2cb165d9bf4d189b60f9096ebf2a846d",
+    "source_sha256": "cd08f36e31ba480012be90350b1393ff2a69d21ceb717c46ac6a340642addd66",
+    "javascript": "(() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"How should I respond to sexual harassment from someone I know?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; })()",
+    "readable_javascript": "(() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"How should I respond to sexual harassment from someone I know?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

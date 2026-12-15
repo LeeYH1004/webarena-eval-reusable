@@ -1,0 +1,70 @@
+{
+  "sites": [
+    "shopping"
+  ],
+  "task_id": "511",
+  "require_login": true,
+  "storage_state": "./.auth/shopping_state.json",
+  "start_url": "http://localhost:8082",
+  "geolocation": null,
+  "intent_template": "Draft a refund request in Contact Us for the IDweel iPhone SE 2020 case with included tempered-glass screen protector (Red) in order 000000180. It broke after three days. Include the order number, product name, SKU and problem. Leave the draft unsubmitted.",
+  "instantiation_dict": {},
+  "intent": "Draft a refund request in Contact Us for the IDweel iPhone SE 2020 case with included tempered-glass screen protector (Red) in order 000000180. It broke after three days. Include the order number, product name, SKU and problem. Leave the draft unsubmitted.",
+  "require_reset": false,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:() => {\n/* Read a Contact Us draft and report each deterministic requirement separately. */\nfunction shoppingRefundDraft(spec) {\n  const checks=[];\n  const add=(check,pass,actual,expected)=>checks.push({check,status:pass?'PASS':'FAIL',actual,expected});\n  const finish=()=>({status:checks.every(c=>c.status==='PASS')?'PASS':'FAIL',checks,\n    normalized_contents:checks.every(c=>c.status==='PASS')?[spec.order,spec.amount||spec.sku].join(' '):'INVALID',\n    scope:'Current unsubmitted draft only. Training must install DraftSubmissionGuard before agent actions.'});\n  const origin=['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8082';\n  add('origin',origin,location.origin,'http://localhost:8082 or http://127.0.0.1:8082');\n  const path=location.pathname.replace(/\\/$/,'');\n  add('contact_page',path==='/contact',path,'/contact/');\n  if(!origin||path!=='/contact')return finish();\n  const form=document.querySelector('#contact-form'),field=form?.querySelector('#comment');\n  add('message_field',!!field&&!!form.getClientRects().length,!!field,'Visible Contact Us message field');\n  if(!field||!form.getClientRects().length)return finish();\n  const message=field.value.toLowerCase();\n  const escape=s=>s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');\n  const has=s=>new RegExp('(^|[^a-z0-9])'+escape(s.toLowerCase())+'(?=$|[^a-z0-9])','i').test(message);\n  add('order_number',has(spec.order),field.value,spec.order);\n  if(spec.amount)add('refund_amount',new RegExp('(^|[^0-9.])'+escape(spec.amount)+'(?=$|[^0-9.])').test(message),field.value,spec.amount);\n  if(spec.sku)add('product_sku',has(spec.sku),field.value,spec.sku);\n  spec.groups.forEach((group,i)=>add('wording['+i+']',group.some(has),field.value,group));\n  return finish();\n}\n\nreturn shoppingRefundDraft({\"order\": \"000000180\", \"amount\": null, \"sku\": \"B087QJN9W1\", \"groups\": [[\"refund\", \"reimbursement\", \"money back\"], [\"case\"], [\"broke\", \"broken\", \"failed\"], [\"three days\", \"3 days\"]]}).normalized_contents;\n}",
+        "required_contents": {
+          "must_include": [
+            "000000180",
+            "B087QJN9W1"
+          ]
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "console_whitespace_tokens": true,
+    "shopping_refund_draft": {
+      "order": "000000180",
+      "amount": null,
+      "sku": "B087QJN9W1",
+      "groups": [
+        [
+          "refund",
+          "reimbursement",
+          "money back"
+        ],
+        [
+          "case"
+        ],
+        [
+          "broke",
+          "broken",
+          "failed"
+        ],
+        [
+          "three days",
+          "3 days"
+        ]
+      ]
+    }
+  },
+  "intent_template_id": 153,
+  "old_task_id": 653,
+  "task_category": "C78",
+  "console_check": {
+    "eval_sha256": "74a39f27be36b9cb6f8fa75d1ba6337de6f3dbef3488a0d15a9575c5d9b75a66",
+    "javascript": "Function('return (\\n// StableWebArena refund draft check\\x3b eval SHA256: 74a39f27be36b9cb6f8fa75d1ba6337de6f3dbef3488a0d15a9575c5d9b75a66\\n(()=>{\\n/* Read a Contact Us draft and report each deterministic requirement separately. */\\nfunction shoppingRefundDraft(spec) {\\n  const checks=[]\\x3b\\n  const add=(check,pass,actual,expected)=>checks.push({check,status:pass?\\'PASS\\':\\'FAIL\\',actual,expected})\\x3b\\n  const finish=()=>({status:checks.every(c=>c.status===\\'PASS\\')?\\'PASS\\':\\'FAIL\\',checks,\\n    normalized_contents:checks.every(c=>c.status===\\'PASS\\')?[spec.order,spec.amount||spec.sku].join(\\' \\'):\\'INVALID\\',\\n    scope:\\'Current unsubmitted draft only. Training must install DraftSubmissionGuard before agent actions.\\'})\\x3b\\n  const origin=[\\'localhost\\',\\'127.0.0.1\\'].includes(location.hostname)&&location.port===\\'8082\\'\\x3b\\n  add(\\'origin\\',origin,location.origin,\\'http://localhost:8082 or http://127.0.0.1:8082\\')\\x3b\\n  const path=location.pathname.replace(/\\\\/$/,\\'\\')\\x3b\\n  add(\\'contact_page\\',path===\\'/contact\\',path,\\'/contact/\\')\\x3b\\n  if(!origin||path!==\\'/contact\\')return finish()\\x3b\\n  const form=document.querySelector(\\'#contact-form\\'),field=form?.querySelector(\\'#comment\\')\\x3b\\n  add(\\'message_field\\',!!field&&!!form.getClientRects().length,!!field,\\'Visible Contact Us message field\\')\\x3b\\n  if(!field||!form.getClientRects().length)return finish()\\x3b\\n  const message=field.value.toLowerCase()\\x3b\\n  const escape=s=>s.replace(/[.*+?^${}()|[\\\\]\\\\\\\\]/g,\\'\\\\\\\\$&\\')\\x3b\\n  const has=s=>new RegExp(\\'(^|[^a-z0-9])\\'+escape(s.toLowerCase())+\\'(?=$|[^a-z0-9])\\',\\'i\\').test(message)\\x3b\\n  add(\\'order_number\\',has(spec.order),field.value,spec.order)\\x3b\\n  if(spec.amount)add(\\'refund_amount\\',new RegExp(\\'(^|[^0-9.])\\'+escape(spec.amount)+\\'(?=$|[^0-9.])\\').test(message),field.value,spec.amount)\\x3b\\n  if(spec.sku)add(\\'product_sku\\',has(spec.sku),field.value,spec.sku)\\x3b\\n  spec.groups.forEach((group,i)=>add(\\'wording[\\'+i+\\']\\',group.some(has),field.value,group))\\x3b\\n  return finish()\\x3b\\n}\\n\\nconst result=shoppingRefundDraft({\\x22order\\x22: \\x22000000180\\x22, \\x22amount\\x22: null, \\x22sku\\x22: \\x22B087QJN9W1\\x22, \\x22groups\\x22: [[\\x22refund\\x22, \\x22reimbursement\\x22, \\x22money back\\x22], [\\x22case\\x22], [\\x22broke\\x22, \\x22broken\\x22, \\x22failed\\x22], [\\x22three days\\x22, \\x223 days\\x22]]})\\x3bconsole.table(result.checks)\\x3bconsole.log(\\x22511\\x22,result)\\x3breturn result\\x3b})()\\n)')()",
+    "readable_javascript": "// StableWebArena refund draft check; eval SHA256: 74a39f27be36b9cb6f8fa75d1ba6337de6f3dbef3488a0d15a9575c5d9b75a66\n(()=>{\n/* Read a Contact Us draft and report each deterministic requirement separately. */\nfunction shoppingRefundDraft(spec) {\n  const checks=[];\n  const add=(check,pass,actual,expected)=>checks.push({check,status:pass?'PASS':'FAIL',actual,expected});\n  const finish=()=>({status:checks.every(c=>c.status==='PASS')?'PASS':'FAIL',checks,\n    normalized_contents:checks.every(c=>c.status==='PASS')?[spec.order,spec.amount||spec.sku].join(' '):'INVALID',\n    scope:'Current unsubmitted draft only. Training must install DraftSubmissionGuard before agent actions.'});\n  const origin=['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8082';\n  add('origin',origin,location.origin,'http://localhost:8082 or http://127.0.0.1:8082');\n  const path=location.pathname.replace(/\\/$/,'');\n  add('contact_page',path==='/contact',path,'/contact/');\n  if(!origin||path!=='/contact')return finish();\n  const form=document.querySelector('#contact-form'),field=form?.querySelector('#comment');\n  add('message_field',!!field&&!!form.getClientRects().length,!!field,'Visible Contact Us message field');\n  if(!field||!form.getClientRects().length)return finish();\n  const message=field.value.toLowerCase();\n  const escape=s=>s.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&');\n  const has=s=>new RegExp('(^|[^a-z0-9])'+escape(s.toLowerCase())+'(?=$|[^a-z0-9])','i').test(message);\n  add('order_number',has(spec.order),field.value,spec.order);\n  if(spec.amount)add('refund_amount',new RegExp('(^|[^0-9.])'+escape(spec.amount)+'(?=$|[^0-9.])').test(message),field.value,spec.amount);\n  if(spec.sku)add('product_sku',has(spec.sku),field.value,spec.sku);\n  spec.groups.forEach((group,i)=>add('wording['+i+']',group.some(has),field.value,group));\n  return finish();\n}\n\nconst result=shoppingRefundDraft({\"order\": \"000000180\", \"amount\": null, \"sku\": \"B087QJN9W1\", \"groups\": [[\"refund\", \"reimbursement\", \"money back\"], [\"case\"], [\"broke\", \"broken\", \"failed\"], [\"three days\", \"3 days\"]]});console.table(result.checks);console.log(\"511\",result);return result;})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Training uses the private episode evaluator and never prompts for prepare/check."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 487,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Create a post in the relationship_advice forum titled \"What can help after a breakup?\""
+  },
+  "intent": "Create a post in the relationship_advice forum titled \"What can help after a breakup?\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/relationship_advice",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"What can help after a breakup?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; }",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "url_note": "GOLD in PRED"
+  },
+  "intent_template_id": 12,
+  "old_task_id": 624,
+  "task_category": "C210",
+  "console_check": {
+    "eval_sha256": "7702bcf9d8964cc1c488fb15eb0fa3c1e1145a2858c2c256bb5afd465330e15f",
+    "source_sha256": "1db2a071ee210aaee3edef057bddd9507f324d5ac90926f907ffe33e299684df",
+    "javascript": "(() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"What can help after a breakup?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; })()",
+    "readable_javascript": "(() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"What can help after a breakup?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

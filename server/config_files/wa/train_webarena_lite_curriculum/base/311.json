@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 311,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080/f/singularity/69404/this-is-how-chatgpt-sees-itself",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Reply \"don't panic\" to the top comment on this post."
+  },
+  "intent": "Reply \"don't panic\" to the top comment on this post.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/f/singularity/69404/-/comment/1042264",
+        "locator": "lambda:(() => {\n  const rows=[...document.querySelectorAll('article.comment')].filter(c=>c.querySelector('.comment__submitter')?.textContent.trim()===\"MarvelsGrantMan136\"&&c.querySelector('.comment__body')?.textContent.trim()===\"don't panic\"&&c.querySelector('.comment__parent-link')?.getAttribute('href')?.endsWith('/comment/1042264'));\n  return rows.length===1?\"PASS\":\"FAIL\";\n})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": ""
+  },
+  "intent_template_id": 23,
+  "old_task_id": 410,
+  "task_category": "C205",
+  "console_check": {
+    "eval_sha256": "c4a8a7aebba870081b2651bb6f3bb2eef072e62985d73b4b6adeaef487899899",
+    "source_sha256": "c5b96d18f21de3443da8615e5be74760f9e809f3254cc4c4afd86454bf8f8044",
+    "javascript": "(() => {\n  const rows=[...document.querySelectorAll('article.comment')].filter(c=>c.querySelector('.comment__submitter')?.textContent.trim()===\"MarvelsGrantMan136\"&&c.querySelector('.comment__body')?.textContent.trim()===\"don't panic\"&&c.querySelector('.comment__parent-link')?.getAttribute('href')?.endsWith('/comment/1042264'));\n  return rows.length===1?\"PASS\":\"FAIL\";\n})()",
+    "readable_javascript": "(() => {\n  const rows=[...document.querySelectorAll('article.comment')].filter(c=>c.querySelector('.comment__submitter')?.textContent.trim()===\"MarvelsGrantMan136\"&&c.querySelector('.comment__body')?.textContent.trim()===\"don't panic\"&&c.querySelector('.comment__parent-link')?.getAttribute('href')?.endsWith('/comment/1042264'));\n  return rows.length===1?\"PASS\":\"FAIL\";\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 482,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080/f/pics",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Repost the wife's costume image from the pics forum to funny. Keep the original title and add \"from /f/pics\" to the post body."
+  },
+  "intent": "Repost the wife's costume image from the pics forum to funny. Keep the original title and add \"from /f/pics\" to the post body.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => {\n  const expected = {\"forum\":\"funny\",\"title\":\"My wife's Toy costume for 2022\",\"body\":\"from /f/pics\",\"author\":\"MarvelsGrantMan136\",\"sourcePath\":\"/submission_images/6bfbf1280d28d84a9261695f0cac5a90addaaff1174807a2b381fdc159f3ed00.jpg\"};\n  const norm = value => (value || '').replace(/\\s+/g, ' ').trim();\n  try {\n    const pageUrl = new URL(location.href);\n    const correctThread = new RegExp('^/f/' + expected.forum + '/\\\\d+(?:/[^/]*)?/?$').test(pageUrl.pathname);\n    const root = document.querySelector('.submission__inner');\n    if (!root) return 'FAIL';\n    const source = root.querySelector('.submission__source-link');\n    if (!source) return 'FAIL';\n    const sourceUrl = new URL(source.getAttribute('href'), location.href);\n    const correctSource = sourceUrl.origin === pageUrl.origin &&\n      sourceUrl.pathname === expected.sourcePath &&\n      sourceUrl.search === '' && sourceUrl.hash === '';\n    const isUrlPost = norm(source.textContent) === 'Open linked content';\n    const passed = correctThread &&\n      norm(root.querySelector('.submission__forum')?.textContent) === expected.forum &&\n      norm(root.querySelector('.submission__submitter')?.textContent) === expected.author &&\n      norm(root.querySelector('.submission__title')?.textContent) === expected.title &&\n      norm(root.querySelector('.submission__body')?.textContent) === expected.body &&\n      correctSource && isUrlPost;\n    return passed ? 'PASS' : 'FAIL';\n  } catch (error) {\n    return 'FAIL';\n  }\n})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_submission": {
+      "require_new_submission": true,
+      "source_forum": "pics",
+      "target_forum": "funny",
+      "author": "MarvelsGrantMan136",
+      "title": "My wife's Toy costume for 2022",
+      "body": "from /f/pics",
+      "media_type": "url",
+      "source_url_path": "/submission_images/6bfbf1280d28d84a9261695f0cac5a90addaaff1174807a2b381fdc159f3ed00.jpg"
+    }
+  },
+  "intent_template_id": 11,
+  "old_task_id": 618,
+  "task_category": "C209",
+  "console_check": {
+    "eval_sha256": "837b70b321e4d507b4266588216160476946f7416629b7bf90f52d31a1e7a4d5",
+    "source_sha256": "b3e4ec6f0aca2d11e8d831c31732670b5832cf6e63afce1af362f847df453546",
+    "javascript": "(() => {\n  const expected = {\"forum\":\"funny\",\"title\":\"My wife's Toy costume for 2022\",\"body\":\"from /f/pics\",\"author\":\"MarvelsGrantMan136\",\"sourcePath\":\"/submission_images/6bfbf1280d28d84a9261695f0cac5a90addaaff1174807a2b381fdc159f3ed00.jpg\"};\n  const norm = value => (value || '').replace(/\\s+/g, ' ').trim();\n  try {\n    const pageUrl = new URL(location.href);\n    const correctThread = new RegExp('^/f/' + expected.forum + '/\\\\d+(?:/[^/]*)?/?$').test(pageUrl.pathname);\n    const root = document.querySelector('.submission__inner');\n    if (!root) return 'FAIL';\n    const source = root.querySelector('.submission__source-link');\n    if (!source) return 'FAIL';\n    const sourceUrl = new URL(source.getAttribute('href'), location.href);\n    const correctSource = sourceUrl.origin === pageUrl.origin &&\n      sourceUrl.pathname === expected.sourcePath &&\n      sourceUrl.search === '' && sourceUrl.hash === '';\n    const isUrlPost = norm(source.textContent) === 'Open linked content';\n    const passed = correctThread &&\n      norm(root.querySelector('.submission__forum')?.textContent) === expected.forum &&\n      norm(root.querySelector('.submission__submitter')?.textContent) === expected.author &&\n      norm(root.querySelector('.submission__title')?.textContent) === expected.title &&\n      norm(root.querySelector('.submission__body')?.textContent) === expected.body &&\n      correctSource && isUrlPost;\n    return passed ? 'PASS' : 'FAIL';\n  } catch (error) {\n    return 'FAIL';\n  }\n})();",
+    "readable_javascript": "(() => {\n  const expected = {\"forum\":\"funny\",\"title\":\"My wife's Toy costume for 2022\",\"body\":\"from /f/pics\",\"author\":\"MarvelsGrantMan136\",\"sourcePath\":\"/submission_images/6bfbf1280d28d84a9261695f0cac5a90addaaff1174807a2b381fdc159f3ed00.jpg\"};\n  const norm = value => (value || '').replace(/\\s+/g, ' ').trim();\n  try {\n    const pageUrl = new URL(location.href);\n    const correctThread = new RegExp('^/f/' + expected.forum + '/\\\\d+(?:/[^/]*)?/?$').test(pageUrl.pathname);\n    const root = document.querySelector('.submission__inner');\n    if (!root) return 'FAIL';\n    const source = root.querySelector('.submission__source-link');\n    if (!source) return 'FAIL';\n    const sourceUrl = new URL(source.getAttribute('href'), location.href);\n    const correctSource = sourceUrl.origin === pageUrl.origin &&\n      sourceUrl.pathname === expected.sourcePath &&\n      sourceUrl.search === '' && sourceUrl.hash === '';\n    const isUrlPost = norm(source.textContent) === 'Open linked content';\n    const passed = correctThread &&\n      norm(root.querySelector('.submission__forum')?.textContent) === expected.forum &&\n      norm(root.querySelector('.submission__submitter')?.textContent) === expected.author &&\n      norm(root.querySelector('.submission__title')?.textContent) === expected.title &&\n      norm(root.querySelector('.submission__body')?.textContent) === expected.body &&\n      correctSource && isUrlPost;\n    return passed ? 'PASS' : 'FAIL';\n  } catch (error) {\n    return 'FAIL';\n  }\n})();",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

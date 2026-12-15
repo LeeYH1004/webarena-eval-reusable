@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 476,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Create a post in the books forum titled \"Harry Potter\" with the text \"Wonderful journey\"."
+  },
+  "intent": "Create a post in the books forum titled \"Harry Potter\" with the text \"Wonderful journey\".",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/books",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:(() => {\n  const forums=[\"books\"],expectedTitle=\"Harry Potter\",expectedAuthor=\"MarvelsGrantMan136\";\n  const path=location.pathname.replace(/\\/$/,\"\");\n  const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n  const a=document.querySelector(\"article.submission\");\n  const forum=m?.[1]??\"\",id=m?.[2]??\"\";\n  const actualTitle=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\";\n  const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\";\n  const body=(a?.querySelector(\".submission__body\")?.textContent??\"\").trim();\n  const link=a?.querySelector(\".submission__link\")?.getAttribute(\"href\")??a?.querySelector('a[href*=\"submission_images\"]')?.getAttribute(\"href\")??\"\";\n  const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`);\n  return identity&&forums.includes(forum)&&actualTitle===expectedTitle&&author===expectedAuthor&&(body===\"Wonderful journey\")&&(true)?\"PASS\":\"FAIL\";\n})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": ""
+  },
+  "intent_template_id": 9,
+  "old_task_id": 611,
+  "task_category": "C208",
+  "console_check": {
+    "eval_sha256": "a4e3f9a52f79e0cc8b4de61c271aa8424ad41c018c11ecaac03e02be543b3b9e",
+    "source_sha256": "1b9dc2867b72523850674909b784e57e36295b9c00747721bde0cc839b703385",
+    "javascript": "(() => {\n  const forums=[\"books\"],expectedTitle=\"Harry Potter\",expectedAuthor=\"MarvelsGrantMan136\";\n  const path=location.pathname.replace(/\\/$/,\"\");\n  const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n  const a=document.querySelector(\"article.submission\");\n  const forum=m?.[1]??\"\",id=m?.[2]??\"\";\n  const actualTitle=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\";\n  const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\";\n  const body=(a?.querySelector(\".submission__body\")?.textContent??\"\").trim();\n  const link=a?.querySelector(\".submission__link\")?.getAttribute(\"href\")??a?.querySelector('a[href*=\"submission_images\"]')?.getAttribute(\"href\")??\"\";\n  const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`);\n  return identity&&forums.includes(forum)&&actualTitle===expectedTitle&&author===expectedAuthor&&(body===\"Wonderful journey\")&&(true)?\"PASS\":\"FAIL\";\n})()",
+    "readable_javascript": "(() => {\n  const forums=[\"books\"],expectedTitle=\"Harry Potter\",expectedAuthor=\"MarvelsGrantMan136\";\n  const path=location.pathname.replace(/\\/$/,\"\");\n  const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n  const a=document.querySelector(\"article.submission\");\n  const forum=m?.[1]??\"\",id=m?.[2]??\"\";\n  const actualTitle=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\";\n  const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\";\n  const body=(a?.querySelector(\".submission__body\")?.textContent??\"\").trim();\n  const link=a?.querySelector(\".submission__link\")?.getAttribute(\"href\")??a?.querySelector('a[href*=\"submission_images\"]')?.getAttribute(\"href\")??\"\";\n  const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`);\n  return identity&&forums.includes(forum)&&actualTitle===expectedTitle&&author===expectedAuthor&&(body===\"Wonderful journey\")&&(true)?\"PASS\":\"FAIL\";\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

@@ -1,0 +1,93 @@
+Shopping episode preparation barrier (2026-10-28)
+================================================
+
+Required sequence
+-----------------
+Restore an isolated website/account -> authenticate -> initialize fixtures ->
+await prepare -> validate BASELINE_CAPTURED and save the private config ->
+create the first observation/prompt -> generate/execute actions -> evaluate
+against that same baseline -> close/discard the episode.
+
+Promise {<pending>} is not success. A fixed sleep or a prompt telling the
+model to wait is not a readiness barrier. Playwright page.evaluate awaits the
+actual JS Promise. All three prepare hooks reject every result status except
+BASELINE_CAPTURED before returning a prepared task.
+
+shopping_episode.ShoppingEpisodePreparation enforces this runner-owned lifecycle:
+NEW -> PREPARING -> BASELINE_CAPTURED -> ACTIVE -> CLOSED.
+Failure/timeout/cancellation cannot transition to ACTIVE. A baseline can only
+be handed to one rollout for the original task and browser context. The default
+120-second deadline includes fixture setup, JS requests and config persistence;
+set timeout_s explicitly for a different measured setup budget. Every episode
+needs a new object and private output path, even for the same task.
+
+Use it after restoring the isolated snapshot and authenticating:
+
+    gate = ShoppingEpisodePreparation(
+        page, entry['task'], private_episode_path,
+        entry=entry, isolated_site=True, timeout_s=120)
+    try:
+        await gate.wait_ready()
+        gate.claim_for(entry['task'], page.context)
+        observation = await observe(page)
+        # Only now may the model receive its first prompt and act.
+        await run_policy(observation)
+        score = await evaluate_task_async(current_page, gate.prepared_task)
+    finally:
+        gate.close()
+        await page.context.close()
+
+This transaction example uses the existing C73/C84 initializer. For account
+changes and Pending-order addresses, omit entry after setting up fixtures and
+start pages. The class dispatches the respective prepare hook. Neither a fresh
+browser nor this barrier restores the site's database. The caller must own an
+isolated restored site/account for the entire episode and discard it on failure.
+Canceling page.evaluate alone does not guarantee browser-side fetches stopped;
+the runner must close that browser context, too.
+
+The prepared task belongs to the evaluator. Give the policy only its intent,
+start pages and observations, never baseline records or reference answers.
+Read-only text/URL tasks do not need BASELINE_CAPTURED. Draft-only tasks instead
+need the existing submission guard installed before the first action; this
+baseline barrier does not replace those guards.
+
+Slime integration and current boundary
+-------------------------------------
+SlimeWebAgents checks for shopping_transaction, shopping_account_state and
+shopping_order_address before task prompt construction/model generation, in the
+R1 generative, factorized and legacy paths. It awaits the session/worker's
+episode_preparation.wait_ready(), validates the receipt and calls claim_for.
+It refreshes observations after the barrier so it never sends the model an
+observation captured before cart/tab initialization finished.
+
+A missing barrier, failed capture, wrong receipt or timeout aborts the episode.
+The ABORTED/infrastructure_error record has environment_reward=null and an empty
+loss mask; its numeric zero is only the existing transport placeholder. It is
+excluded from training, not learned as reward=0. Generative preparation failures
+are not retried on the same website state.
+
+The existing Slime/R1 browser backend still explicitly supports GitLab only.
+This change does NOT enable Shopping training or alter running processes. A
+Shopping backend must attach a fresh episode_preparation to its worker/session
+on reset, await wait_ready before constructing its initial observation, and use
+gate.prepared_task in the matching finish evaluator. Slime performs the sole
+claim_for handoff, so backend reset must not claim it first. Backend teardown
+must close the gate and browser context. GitLab tasks bypass this Shopping gate.
+
+Implementation: stablewebarena/shopping_episode.py and
+SlimeWebAgents/src/slime_webagents/webarena/episode_preparation.py, with calls in
+slime_integration/agent.py and slime_integration/factorized_rollout.py.
+An incremental patch against the pre-change Slime working files is retained in
+patches/slime-shopping-episode-preparation.patch. It excludes unrelated local
+edits and must be checked against the target checkout before applying.
+
+Verification
+------------
+tests/test_shopping_episode.py tests the real prepare/save hooks, concurrent
+waiters, failure statuses, deadlines, cancellation, stale files and task/context
+binding. It runs production transaction JavaScript in Chromium against routed
+local account/history/cart fixtures with a deliberately stalled request.
+SlimeWebAgents/tests/test_episode_preparation.py tests zero model/action/evaluator
+calls while prepare is pending, aborted samples and no automatic dirty-state
+replay. The existing browser-failure regression suite is also run. These tests
+do not create orders or modify the shared Shopping website.

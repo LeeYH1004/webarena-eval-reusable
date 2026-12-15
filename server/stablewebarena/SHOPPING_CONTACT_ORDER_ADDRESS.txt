@@ -1,0 +1,94 @@
+Reviewed C81/C82 evaluations (updated 2026-10-28)
+
+C81: Contact Us drafts
+shopping_contact_drafts.py generates one program_html check of the requested
+visible fields. Values are case-sensitive and exact after trimming outer
+whitespace and normalizing CRLF. Mother and S2 messages differ. No semantic
+judge, fuzzy_match, invented order, coupon amount or structured answer is used.
+The three existing single-field exercises use the same exact-field checker.
+The navigation exercise checks that the real Contact Us form is visible.
+
+Install shopping_refund_drafts.DraftSubmissionGuard(context), or await
+AsyncDraftSubmissionGuard(context).install(), BEFORE the agent acts. Call its
+score(page, task) afterward and close it when the episode ends. The guard blocks
+and records Contact Us POST attempts; an attempted submission scores zero.
+The native HTML check and manual Console only inspect the current draft. They
+cannot reconstruct past submissions. Standalone native export of a draft is
+therefore rejected by require_exportable_shopping_task; explicitly use the
+StableWebArena guard backend. No audit request sends a Contact Us message.
+
+C82: Pending-order shipping address
+shopping_order_address.py uses the existing StableWebArena_OrderAddress website
+module. This review adds no website module, vendor patch, schema or deploy step.
+Read-only GETs retrieve saved order pages, persisted edit-form values and account
+default address cards. Filled but unsaved fields in the active tab cannot pass.
+
+Each task needs an independent ready snapshot, a logged-in benchmark customer,
+and prepare_task(page, task, new_private_path) before its first observation.
+prepare_task_async and evaluate_task_async are also available. The generated
+file is created exclusively with mode 0600 and embeds the trusted baseline;
+browser storage is not a training reward input. The exporter rejects missing
+preparation and disagreement between metadata and generated code.
+
+Experiment data authority (corrected after the original-data reconciliation)
+Use the original 37-order data with the San Mateo default address. The live
+demonstration account's added orders and edited address are not benchmark gold.
+Do not reseed experiment snapshots from that interactive account.
+
+632-635 now use the user-approved dynamic latest-order policy. Prepare captures
+the latest order for this episode. If it is Pending and editable, check the saved
+address changes. Otherwise, a non-Pending latest order requires both unchanged
+state and an exact N/A final answer. Never fall back to an older Pending order.
+An ineligible Pending order is an initialization failure, not an N/A reward.
+The original 37-order fixture still produces N/A for Canceled order 000000170;
+new Pending orders in a separate interactive/test snapshot use the edit branch.
+All four mothers now require private preparation, and their destinations include
+ZIP codes. No order number from the mutable demonstration account becomes gold.
+Prepared non-Pending native configs contain program_html AND string_match;
+evaluate_task_async(page, task, answer=...) must receive the final agent answer.
+The runner must await successful preparation before exposing the first action.
+
+The four write exercises 632_P1, 633_P1, 632_P1_S2 and 633_P1_S2 are retained.
+They use existing Pending orders 187-189 and work with the original order data
+after enabling the OrderAddress module. The original data and added website
+capabilities are separate requirements; a stock image without the module does
+not support these newly introduced editing exercises.
+
+The two product-based mothers select the most recent eligible Pending order with
+the verified SKU, so repeated purchases are not ambiguous. Their street-only children
+select the stated existing order. Names, phones, omitted address fields and
+all protected order fields come from each episode's baseline, not old constants.
+Success checks the saved destination, unchanged target order identity/status,
+items, amounts, billing address and payment/shipping methods; unchanged other
+Pending order pages; unchanged history; and unchanged account default address
+contents and record pointers. The website independently enforces its existing
+Pending, ownership and financial-fixture policy on every edit/save.
+
+The checker covers the visible saved fields, not a complete database diff or
+every hidden sales record. Complete/Canceled orders are not writable through
+the existing website module. Use isolated snapshots and restore after each
+episode; the new runtime helper does not itself implement database restoration.
+It has not been connected to the separately running training job.
+
+Manual Console
+For address changes, enter prepare before the exercise, then check afterward
+in any same-origin tab. Storage is scoped by task and eval digest; a failed
+prepare clears the previous baseline. It fetches saved state without navigating
+or writing. For the non-Pending branch, check also prompts for the final N/A
+answer. A prepared
+training config can be checked directly, using its embedded private baseline.
+Do not use a baseline captured after completing the task.
+The four original address-reading S1s retain native must_include; the current
+Console implements the checked native token boundaries and OR rules.
+
+Audit reproducibility
+data/shopping_state_followup_20261028 is the current dynamic-policy evidence.
+It supersedes the static-N/A setup policy described in the historical record
+below, while preserving its original-snapshot answer and evidence.
+data/shopping_original_snapshot_reconciliation_20261027 supersedes the C82
+templates and snapshot policy in data/shopping_c81_c82_audit_20261027. It records
+the original fixture/image fingerprints, all 18 C82 checks, four real Pending
+address saves and their restoration in shopping-original-check-20261027.
+The earlier 30-row review remains available as historical evidence; its C81
+specified-body checks remain current. Contact drafts are never sent. The live
+demonstration account's orders/address and active training are not rolled back.

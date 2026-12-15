@@ -1,0 +1,55 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 510,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080/f/pittsburgh/45899/driving-in-pittsburgh-summed-up-by-one-traffic-sign",
+  "geolocation": null,
+  "intent_template": "Reply to the post with my comment \"{{content}}\"",
+  "instantiation_dict": {
+    "content": "Yeah, Pittsburgh traffic, you know..."
+  },
+  "intent": "Reply to the post with my comment \"Yeah, Pittsburgh traffic, you know...\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => {\n  const expected={\"forum\":\"pittsburgh\",\"submissionId\":\"45899\",\"content\":\"Yeah, Pittsburgh traffic, you know...\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const correctThread=new RegExp('^/f/'+expected.forum+'/'+expected.submissionId+'(?:/|$)').test(path);\n    const submission=document.querySelector('article.submission');\n    const submissionIdentity=!!submission?.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${expected.submissionId}\"][action=\"/sv/${expected.submissionId}\"]`);\n    const forum=norm(submission?.querySelector('.submission__forum')?.textContent);\n    const comments=[...document.querySelectorAll('article.comment.comment--top-level[data-level=\"1\"]')].map(article=>{\n      const id=(article.id.match(/^comment_(\\d+)$/)||[])[1]||'';\n      const row=article.querySelector(':scope > .comment__row');\n      const body=norm(row?.querySelector('.comment__body')?.textContent);\n      const author=norm(row?.querySelector('.comment__info a[href^=\"/user/\"]')?.textContent);\n      const identity=!!id&&!!row?.querySelector(`form[data-vote-route-value=\"comment_vote\"][data-vote-id-value=\"${id}\"][action=\"/cv/${id}\"]`);\n      const permalink=!!id&&!!row?.querySelector(`.comment__permalink[href*=\"/comment/${id}\"]`);\n      const hasParentLink=!!row?.querySelector('.comment__parent-link');\n      return {id,body,author,identity,permalink,hasParentLink};\n    });\n    const matches=comments.filter(comment=>comment.body===expected.content&&comment.author===expected.author&&comment.identity&&comment.permalink&&!comment.hasParentLink);\n    const pass=correctThread&&submissionIdentity&&forum===expected.forum&&matches.length===1;\n    return {pass,path,forum,submissionIdentity,matchCount:matches.length,matches};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})().pass ? 'PASS' : 'FAIL'",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_comment": {
+      "require_new_comment": true,
+      "submission_id": "45899",
+      "forum": "pittsburgh",
+      "parent_type": "submission",
+      "parent_comment_id": null,
+      "author": "MarvelsGrantMan136",
+      "body": "Yeah, Pittsburgh traffic, you know...",
+      "exact_new_match_count": 1
+    }
+  },
+  "intent_template_id": 23,
+  "old_task_id": 651,
+  "task_category": "C216",
+  "console_check": {
+    "eval_sha256": "14ad055a841a2cd13ee5145364def2431fe76eb57629a9289636d4c24d731f91",
+    "source_sha256": "1768e2762283d82810a38661b94b2881bc835f212c653bab8de579a0ac9a9172",
+    "javascript": "(() => {\n  const task=\"train/510\";\n  const expected={\"forum\":\"pittsburgh\",\"submissionId\":\"45899\",\"content\":\"Yeah, Pittsburgh traffic, you know...\",\"author\":\"MarvelsGrantMan136\"};\n  const details=(() => {\n  const expected={\"forum\":\"pittsburgh\",\"submissionId\":\"45899\",\"content\":\"Yeah, Pittsburgh traffic, you know...\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const correctThread=new RegExp('^/f/'+expected.forum+'/'+expected.submissionId+'(?:/|$)').test(path);\n    const submission=document.querySelector('article.submission');\n    const submissionIdentity=!!submission?.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${expected.submissionId}\"][action=\"/sv/${expected.submissionId}\"]`);\n    const forum=norm(submission?.querySelector('.submission__forum')?.textContent);\n    const comments=[...document.querySelectorAll('article.comment.comment--top-level[data-level=\"1\"]')].map(article=>{\n      const id=(article.id.match(/^comment_(\\d+)$/)||[])[1]||'';\n      const row=article.querySelector(':scope > .comment__row');\n      const body=norm(row?.querySelector('.comment__body')?.textContent);\n      const author=norm(row?.querySelector('.comment__info a[href^=\"/user/\"]')?.textContent);\n      const identity=!!id&&!!row?.querySelector(`form[data-vote-route-value=\"comment_vote\"][data-vote-id-value=\"${id}\"][action=\"/cv/${id}\"]`);\n      const permalink=!!id&&!!row?.querySelector(`.comment__permalink[href*=\"/comment/${id}\"]`);\n      const hasParentLink=!!row?.querySelector('.comment__parent-link');\n      return {id,body,author,identity,permalink,hasParentLink};\n    });\n    const matches=comments.filter(comment=>comment.body===expected.content&&comment.author===expected.author&&comment.identity&&comment.permalink&&!comment.hasParentLink);\n    const pass=correctThread&&submissionIdentity&&forum===expected.forum&&matches.length===1;\n    return {pass,path,forum,submissionIdentity,matchCount:matches.length,matches};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})();\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must prove that exactly one matching top-level comment was newly created and that its stored raw body is exact.'};\n  console.log(task+': '+result.status,result);\n  return result;\n})()",
+    "readable_javascript": "(() => {\n  const task=\"train/510\";\n  const expected={\"forum\":\"pittsburgh\",\"submissionId\":\"45899\",\"content\":\"Yeah, Pittsburgh traffic, you know...\",\"author\":\"MarvelsGrantMan136\"};\n  const details=(() => {\n  const expected={\"forum\":\"pittsburgh\",\"submissionId\":\"45899\",\"content\":\"Yeah, Pittsburgh traffic, you know...\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const correctThread=new RegExp('^/f/'+expected.forum+'/'+expected.submissionId+'(?:/|$)').test(path);\n    const submission=document.querySelector('article.submission');\n    const submissionIdentity=!!submission?.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${expected.submissionId}\"][action=\"/sv/${expected.submissionId}\"]`);\n    const forum=norm(submission?.querySelector('.submission__forum')?.textContent);\n    const comments=[...document.querySelectorAll('article.comment.comment--top-level[data-level=\"1\"]')].map(article=>{\n      const id=(article.id.match(/^comment_(\\d+)$/)||[])[1]||'';\n      const row=article.querySelector(':scope > .comment__row');\n      const body=norm(row?.querySelector('.comment__body')?.textContent);\n      const author=norm(row?.querySelector('.comment__info a[href^=\"/user/\"]')?.textContent);\n      const identity=!!id&&!!row?.querySelector(`form[data-vote-route-value=\"comment_vote\"][data-vote-id-value=\"${id}\"][action=\"/cv/${id}\"]`);\n      const permalink=!!id&&!!row?.querySelector(`.comment__permalink[href*=\"/comment/${id}\"]`);\n      const hasParentLink=!!row?.querySelector('.comment__parent-link');\n      return {id,body,author,identity,permalink,hasParentLink};\n    });\n    const matches=comments.filter(comment=>comment.body===expected.content&&comment.author===expected.author&&comment.identity&&comment.permalink&&!comment.hasParentLink);\n    const pass=correctThread&&submissionIdentity&&forum===expected.forum&&matches.length===1;\n    return {pass,path,forum,submissionIdentity,matchCount:matches.length,matches};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})();\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must prove that exactly one matching top-level comment was newly created and that its stored raw body is exact.'};\n  console.log(task+': '+result.status,result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

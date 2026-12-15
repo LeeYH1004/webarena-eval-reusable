@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 472,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Find a forum focused on {{topic}}, and post my question, \"{{question}}\" there",
+  "instantiation_dict": {
+    "topic": "Pittsburgh",
+    "question": "places for new drivers to learn driving"
+  },
+  "intent": "Find a forum focused on Pittsburgh, and post my question, \"places for new drivers to learn driving\" there",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/pittsburgh",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:() => { const spec={\"allowedForums\":[\"pittsburgh\"],\"title\":\"places for new drivers to learn driving\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); return identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; }",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "url_note": "GOLD in PRED"
+  },
+  "intent_template_id": 5,
+  "old_task_id": 607,
+  "task_category": "C202",
+  "console_check": {
+    "eval_sha256": "35f73d78c62d3925ac86bce6bbf72d97ae39f7b2667decf73656f6e1db663860",
+    "source_sha256": "9247eeb3b7ab1a71581c76acfee3a5e1cdc54fb8584aaba729d069dd7f095400",
+    "javascript": "(() => { const task=\"train/472\",spec={\"allowedForums\":[\"pittsburgh\"],\"title\":\"places for new drivers to learn driving\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); const pass=identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author; const result={task,status:pass?\"PASS\":\"FAIL\",forum,postId,title,author,identity,expected:spec,note:\"A fresh-snapshot baseline must separately attest that this post ID did not exist before the episode.\"}; console.log(task+\": \"+result.status,result); return result; })()",
+    "readable_javascript": "(() => { const task=\"train/472\",spec={\"allowedForums\":[\"pittsburgh\"],\"title\":\"places for new drivers to learn driving\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); const pass=identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author; const result={task,status:pass?\"PASS\":\"FAIL\",forum,postId,title,author,identity,expected:spec,note:\"A fresh-snapshot baseline must separately attest that this post ID did not exist before the episode.\"}; console.log(task+\": \"+result.status,result); return result; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

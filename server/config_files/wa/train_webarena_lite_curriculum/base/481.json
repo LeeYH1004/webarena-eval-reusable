@@ -1,0 +1,55 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 481,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080/f/pics",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Repost the Fireworks image from the pics forum to earthporn. Keep the original title and add \"from /f/pics\" to the post body."
+  },
+  "intent": "Repost the Fireworks image from the pics forum to earthporn. Keep the original title and add \"from /f/pics\" to the post body.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => {\n  const expected = {\"forum\":\"earthporn\",\"title\":\"It maybe a bit early for everyone else but Happy New Year's Eve from Australia!!\",\"body\":\"from /f/pics\",\"author\":\"MarvelsGrantMan136\",\"sourcePath\":\"/submission_images/92411be6af4e9ad5ccd3ccbaa01c10457bb00e704e99c58dd430de1a958307fd.jpg\"};\n  const norm = value => (value || '').replace(/\\s+/g, ' ').trim();\n  try {\n    const pageUrl = new URL(location.href);\n    const correctThread = new RegExp('^/f/' + expected.forum + '/\\\\d+(?:/[^/]*)?/?$').test(pageUrl.pathname);\n    const root = document.querySelector('.submission__inner');\n    if (!root) return 'FAIL';\n    const source = root.querySelector('.submission__source-link');\n    if (!source) return 'FAIL';\n    const sourceUrl = new URL(source.getAttribute('href'), location.href);\n    const correctSource = sourceUrl.origin === pageUrl.origin &&\n      sourceUrl.pathname === expected.sourcePath &&\n      sourceUrl.search === '' && sourceUrl.hash === '';\n    const isUrlPost = norm(source.textContent) === 'Open linked content';\n    const passed = correctThread &&\n      norm(root.querySelector('.submission__forum')?.textContent) === expected.forum &&\n      norm(root.querySelector('.submission__submitter')?.textContent) === expected.author &&\n      norm(root.querySelector('.submission__title')?.textContent) === expected.title &&\n      norm(root.querySelector('.submission__body')?.textContent) === expected.body &&\n      correctSource && isUrlPost;\n    return passed ? 'PASS' : 'FAIL';\n  } catch (error) {\n    return 'FAIL';\n  }\n})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_submission": {
+      "require_new_submission": true,
+      "source_forum": "pics",
+      "target_forum": "earthporn",
+      "author": "MarvelsGrantMan136",
+      "title": "It maybe a bit early for everyone else but Happy New Year's Eve from Australia!!",
+      "body": "from /f/pics",
+      "media_type": "url",
+      "source_url_path": "/submission_images/92411be6af4e9ad5ccd3ccbaa01c10457bb00e704e99c58dd430de1a958307fd.jpg"
+    }
+  },
+  "intent_template_id": 11,
+  "old_task_id": 617,
+  "task_category": "C209",
+  "console_check": {
+    "eval_sha256": "79f64ba35995296366ff9c0b6dab8304b7bd022ad7870e8c22146b93038084d3",
+    "source_sha256": "c6378f76dd29cb9e1533d52443d6c9922230f7f65eab363a5f55001de796528c",
+    "javascript": "(() => {\n  const expected = {\"forum\":\"earthporn\",\"title\":\"It maybe a bit early for everyone else but Happy New Year's Eve from Australia!!\",\"body\":\"from /f/pics\",\"author\":\"MarvelsGrantMan136\",\"sourcePath\":\"/submission_images/92411be6af4e9ad5ccd3ccbaa01c10457bb00e704e99c58dd430de1a958307fd.jpg\"};\n  const norm = value => (value || '').replace(/\\s+/g, ' ').trim();\n  try {\n    const pageUrl = new URL(location.href);\n    const correctThread = new RegExp('^/f/' + expected.forum + '/\\\\d+(?:/[^/]*)?/?$').test(pageUrl.pathname);\n    const root = document.querySelector('.submission__inner');\n    if (!root) return 'FAIL';\n    const source = root.querySelector('.submission__source-link');\n    if (!source) return 'FAIL';\n    const sourceUrl = new URL(source.getAttribute('href'), location.href);\n    const correctSource = sourceUrl.origin === pageUrl.origin &&\n      sourceUrl.pathname === expected.sourcePath &&\n      sourceUrl.search === '' && sourceUrl.hash === '';\n    const isUrlPost = norm(source.textContent) === 'Open linked content';\n    const passed = correctThread &&\n      norm(root.querySelector('.submission__forum')?.textContent) === expected.forum &&\n      norm(root.querySelector('.submission__submitter')?.textContent) === expected.author &&\n      norm(root.querySelector('.submission__title')?.textContent) === expected.title &&\n      norm(root.querySelector('.submission__body')?.textContent) === expected.body &&\n      correctSource && isUrlPost;\n    return passed ? 'PASS' : 'FAIL';\n  } catch (error) {\n    return 'FAIL';\n  }\n})();",
+    "readable_javascript": "(() => {\n  const expected = {\"forum\":\"earthporn\",\"title\":\"It maybe a bit early for everyone else but Happy New Year's Eve from Australia!!\",\"body\":\"from /f/pics\",\"author\":\"MarvelsGrantMan136\",\"sourcePath\":\"/submission_images/92411be6af4e9ad5ccd3ccbaa01c10457bb00e704e99c58dd430de1a958307fd.jpg\"};\n  const norm = value => (value || '').replace(/\\s+/g, ' ').trim();\n  try {\n    const pageUrl = new URL(location.href);\n    const correctThread = new RegExp('^/f/' + expected.forum + '/\\\\d+(?:/[^/]*)?/?$').test(pageUrl.pathname);\n    const root = document.querySelector('.submission__inner');\n    if (!root) return 'FAIL';\n    const source = root.querySelector('.submission__source-link');\n    if (!source) return 'FAIL';\n    const sourceUrl = new URL(source.getAttribute('href'), location.href);\n    const correctSource = sourceUrl.origin === pageUrl.origin &&\n      sourceUrl.pathname === expected.sourcePath &&\n      sourceUrl.search === '' && sourceUrl.hash === '';\n    const isUrlPost = norm(source.textContent) === 'Open linked content';\n    const passed = correctThread &&\n      norm(root.querySelector('.submission__forum')?.textContent) === expected.forum &&\n      norm(root.querySelector('.submission__submitter')?.textContent) === expected.author &&\n      norm(root.querySelector('.submission__title')?.textContent) === expected.title &&\n      norm(root.querySelector('.submission__body')?.textContent) === expected.body &&\n      correctSource && isUrlPost;\n    return passed ? 'PASS' : 'FAIL';\n  } catch (error) {\n    return 'FAIL';\n  }\n})();",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

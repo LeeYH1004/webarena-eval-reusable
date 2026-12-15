@@ -1,0 +1,8 @@
+# Copy to models.local.yaml and edit for your deployment. Do not store API keys here.
+models:
+  qwen3.5-4b:
+    served_model_name: Qwen3.5-4B
+    model_path: model/Qwen3.5-4B
+  qwen3.5-9b:
+    served_model_name: Qwen3.5-9B
+    model_path: model/Qwen3.5-9B

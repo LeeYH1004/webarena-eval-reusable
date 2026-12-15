@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 467,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Post my question, \"{{question}}\", in a forum where I'm likely to get an answer",
+  "instantiation_dict": {
+    "question": "what is the recommended console to buy these days"
+  },
+  "intent": "Post my question, \"what is the recommended console to buy these days\", in a forum where I'm likely to get an answer",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/consoles",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:() => { const spec={\"allowedForums\":[\"consoles\"],\"title\":\"what is the recommended console to buy these days\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); return identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; }",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "url_note": "GOLD in PRED"
+  },
+  "intent_template_id": 3765,
+  "old_task_id": 600,
+  "task_category": "C202",
+  "console_check": {
+    "eval_sha256": "2d834677763c50921e35535b8e3a6c7dd074fc9ba790eff8ebafcac49dc8c25a",
+    "source_sha256": "60e63eb53dfff30fe4497ea466d3cb067d1ea4e86f00c9ac08994d5a1c956714",
+    "javascript": "(() => { const task=\"train/467\",spec={\"allowedForums\":[\"consoles\"],\"title\":\"what is the recommended console to buy these days\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); const pass=identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author; const result={task,status:pass?\"PASS\":\"FAIL\",forum,postId,title,author,identity,expected:spec,note:\"A fresh-snapshot baseline must separately attest that this post ID did not exist before the episode.\"}; console.log(task+\": \"+result.status,result); return result; })()",
+    "readable_javascript": "(() => { const task=\"train/467\",spec={\"allowedForums\":[\"consoles\"],\"title\":\"what is the recommended console to buy these days\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); const pass=identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author; const result={task,status:pass?\"PASS\":\"FAIL\",forum,postId,title,author,identity,expected:spec,note:\"A fresh-snapshot baseline must separately attest that this post ID did not exist before the episode.\"}; console.log(task+\": \"+result.status,result); return result; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

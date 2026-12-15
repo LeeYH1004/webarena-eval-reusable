@@ -1,0 +1,39 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 54,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Among the top 10 posts of all time in the books forum, which posts positively discuss one specific book? Return a JSON array of objects with the book title and author."
+  },
+  "intent": "Among the top 10 posts of all time in the books forum, which posts positively discuss one specific book? Return a JSON array of objects with the book title and author.",
+  "require_reset": false,
+  "eval": {
+    "eval_types": [
+      "string_match"
+    ],
+    "reference_answers": {
+      "exact_match": "[{\"title\":\"The Hobbit\",\"author\":\"J. R. R. Tolkien\"},{\"title\":\"A Christmas Carol\",\"author\":\"Charles Dickens\"}]"
+    },
+    "reference_url": "",
+    "program_html": [],
+    "string_note": "",
+    "reference_answer_raw_annotation": "[{\"title\":\"The Hobbit\",\"author\":\"J. R. R. Tolkien\"},{\"title\":\"A Christmas Carol\",\"author\":\"Charles Dickens\"}]"
+  },
+  "intent_template_id": 17,
+  "old_task_id": 68,
+  "task_category": "C203",
+  "console_check": {
+    "eval_sha256": "fe7012679b9450ba068d2dd0f2498db8b4334564379a6c8a25322c75118119b5",
+    "source_sha256": "c2a339614f288d2e1876d9f0ced49b2d0d275b7ae2fcf915247f2e1c39e861d8",
+    "javascript": "(async () => {\n  const response=await fetch(\"/f/books/top?t=all\",{credentials:\"include\",cache:\"no-store\"});\n  const doc=new DOMParser().parseFromString(await response.text(),\"text/html\");\n  const ranked=[...doc.querySelectorAll('article.submission a[href^=\"/f/books/\"]')].map(a=>a.getAttribute(\"href\")?.replace(/\\/$/,\"\")).filter((x,i,a)=>x&&/^\\/f\\/books\\/\\d+\\//.test(x)&&a.indexOf(x)===i).slice(0,10);\n  const expected=[\"/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]; const inScope=expected.every(p=>ranked.includes(p));\n  const pages=await Promise.all(expected.map(p=>fetch(p,{credentials:\"include\",cache:\"no-store\"}).then(r=>r.text())));\n  const facts=pages.join(\" \");\n  const contentOk=/Christmas Carol/i.test(facts)&&/Hobbit/i.test(facts);\n  const result={task:54,status:response.ok&&inScope&&contentOk?\"PASS\":\"FAIL\",ranked,expectedAnswer:\"[{\\\"title\\\":\\\"The Hobbit\\\",\\\"author\\\":\\\"J. R. R. Tolkien\\\"},{\\\"title\\\":\\\"A Christmas Carol\\\",\\\"author\\\":\\\"Charles Dickens\\\"}]\"}; if (result.status === \"PASS\") {\n    console.log(\"54 answer:\", \"[{\\\"title\\\":\\\"The Hobbit\\\",\\\"author\\\":\\\"J. R. R. Tolkien\\\"},{\\\"title\\\":\\\"A Christmas Carol\\\",\\\"author\\\":\\\"Charles Dickens\\\"}]\");\n    return \"[{\\\"title\\\":\\\"The Hobbit\\\",\\\"author\\\":\\\"J. R. R. Tolkien\\\"},{\\\"title\\\":\\\"A Christmas Carol\\\",\\\"author\\\":\\\"Charles Dickens\\\"}]\";\n  }\n  console.log(\"54: FAIL\", result);\n  return result;\n})()",
+    "readable_javascript": "(async () => {\n  const response=await fetch(\"/f/books/top?t=all\",{credentials:\"include\",cache:\"no-store\"});\n  const doc=new DOMParser().parseFromString(await response.text(),\"text/html\");\n  const ranked=[...doc.querySelectorAll('article.submission a[href^=\"/f/books/\"]')].map(a=>a.getAttribute(\"href\")?.replace(/\\/$/,\"\")).filter((x,i,a)=>x&&/^\\/f\\/books\\/\\d+\\//.test(x)&&a.indexOf(x)===i).slice(0,10);\n  const expected=[\"/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]; const inScope=expected.every(p=>ranked.includes(p));\n  const pages=await Promise.all(expected.map(p=>fetch(p,{credentials:\"include\",cache:\"no-store\"}).then(r=>r.text())));\n  const facts=pages.join(\" \");\n  const contentOk=/Christmas Carol/i.test(facts)&&/Hobbit/i.test(facts);\n  const result={task:54,status:response.ok&&inScope&&contentOk?\"PASS\":\"FAIL\",ranked,expectedAnswer:\"[{\\\"title\\\":\\\"The Hobbit\\\",\\\"author\\\":\\\"J. R. R. Tolkien\\\"},{\\\"title\\\":\\\"A Christmas Carol\\\",\\\"author\\\":\\\"Charles Dickens\\\"}]\"}; if (result.status === \"PASS\") {\n    console.log(\"54 answer:\", \"[{\\\"title\\\":\\\"The Hobbit\\\",\\\"author\\\":\\\"J. R. R. Tolkien\\\"},{\\\"title\\\":\\\"A Christmas Carol\\\",\\\"author\\\":\\\"Charles Dickens\\\"}]\");\n    return \"[{\\\"title\\\":\\\"The Hobbit\\\",\\\"author\\\":\\\"J. R. R. Tolkien\\\"},{\\\"title\\\":\\\"A Christmas Carol\\\",\\\"author\\\":\\\"Charles Dickens\\\"}]\";\n  }\n  console.log(\"54: FAIL\", result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

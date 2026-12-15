@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 473,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Find a forum focused on {{topic}}, and post my question, \"{{question}}\" there",
+  "instantiation_dict": {
+    "topic": "living in the DMV area",
+    "question": "where can I find a safe, budget-friendly apartment?"
+  },
+  "intent": "Find a forum focused on living in the DMV area, and post my question, \"where can I find a safe, budget-friendly apartment?\" there",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/washingtondc",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:() => { const spec={\"allowedForums\":[\"washingtondc\"],\"title\":\"where can I find a safe, budget-friendly apartment?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); return identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; }",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "url_note": "GOLD in PRED"
+  },
+  "intent_template_id": 5,
+  "old_task_id": 608,
+  "task_category": "C202",
+  "console_check": {
+    "eval_sha256": "b4c255b02c4bb0d0163ce30c3b15fe0ab2db28fff64d4bb1362b0ba7f38cfd9c",
+    "source_sha256": "9224a231b8e7b3077d9d2cb1ecfd80632cffdcefb70e65e2e638c6bd21595fb4",
+    "javascript": "(() => { const task=\"train/473\",spec={\"allowedForums\":[\"washingtondc\"],\"title\":\"where can I find a safe, budget-friendly apartment?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); const pass=identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author; const result={task,status:pass?\"PASS\":\"FAIL\",forum,postId,title,author,identity,expected:spec,note:\"A fresh-snapshot baseline must separately attest that this post ID did not exist before the episode.\"}; console.log(task+\": \"+result.status,result); return result; })()",
+    "readable_javascript": "(() => { const task=\"train/473\",spec={\"allowedForums\":[\"washingtondc\"],\"title\":\"where can I find a safe, budget-friendly apartment?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const article=document.querySelector(\"article.submission\"); const forum=match?.[1]??\"\",postId=match?.[2]??\"\"; const title=article?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=article?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!article&&!!postId&&!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`); const pass=identity&&spec.allowedForums.includes(forum)&&title===spec.title&&author===spec.author; const result={task,status:pass?\"PASS\":\"FAIL\",forum,postId,title,author,identity,expected:spec,note:\"A fresh-snapshot baseline must separately attest that this post ID did not exist before the episode.\"}; console.log(task+\": \"+result.status,result); return result; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

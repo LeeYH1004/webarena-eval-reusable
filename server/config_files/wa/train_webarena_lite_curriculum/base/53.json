@@ -1,0 +1,39 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 53,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Among the top 10 posts of all time in the books forum, which posts positively discuss one specific book? Return the book titles as a JSON array in rank order."
+  },
+  "intent": "Among the top 10 posts of all time in the books forum, which posts positively discuss one specific book? Return the book titles as a JSON array in rank order.",
+  "require_reset": false,
+  "eval": {
+    "eval_types": [
+      "string_match"
+    ],
+    "reference_answers": {
+      "exact_match": "[\"The Hobbit\",\"A Christmas Carol\"]"
+    },
+    "reference_url": "",
+    "program_html": [],
+    "string_note": "",
+    "reference_answer_raw_annotation": "[\"The Hobbit\",\"A Christmas Carol\"]"
+  },
+  "intent_template_id": 17,
+  "old_task_id": 67,
+  "task_category": "C203",
+  "console_check": {
+    "eval_sha256": "52af43cfd5c9ec1102d502921797aaada08ca31beae81f0ff6d500c4c5000d79",
+    "source_sha256": "ba96dc2b9850a135c2e245df84045d5dbd1bc78dee505e95eaaafd78b9a67f00",
+    "javascript": "(async () => {\n  const response=await fetch(\"/f/books/top?t=all\",{credentials:\"include\",cache:\"no-store\"});\n  const doc=new DOMParser().parseFromString(await response.text(),\"text/html\");\n  const ranked=[...doc.querySelectorAll('article.submission a[href^=\"/f/books/\"]')].map(a=>a.getAttribute(\"href\")?.replace(/\\/$/,\"\")).filter((x,i,a)=>x&&/^\\/f\\/books\\/\\d+\\//.test(x)&&a.indexOf(x)===i).slice(0,10);\n  const expected=[\"/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]; const inScope=expected.every(p=>ranked.includes(p));\n  const pages=await Promise.all(expected.map(p=>fetch(p,{credentials:\"include\",cache:\"no-store\"}).then(r=>r.text())));\n  const facts=pages.join(\" \");\n  const contentOk=/Christmas Carol/i.test(facts)&&/Hobbit/i.test(facts);\n  const result={task:53,status:response.ok&&inScope&&contentOk?\"PASS\":\"FAIL\",ranked,expectedAnswer:\"[\\\"The Hobbit\\\",\\\"A Christmas Carol\\\"]\"}; if (result.status === \"PASS\") {\n    console.log(\"53 answer:\", \"[\\\"The Hobbit\\\",\\\"A Christmas Carol\\\"]\");\n    return \"[\\\"The Hobbit\\\",\\\"A Christmas Carol\\\"]\";\n  }\n  console.log(\"53: FAIL\", result);\n  return result;\n})()",
+    "readable_javascript": "(async () => {\n  const response=await fetch(\"/f/books/top?t=all\",{credentials:\"include\",cache:\"no-store\"});\n  const doc=new DOMParser().parseFromString(await response.text(),\"text/html\");\n  const ranked=[...doc.querySelectorAll('article.submission a[href^=\"/f/books/\"]')].map(a=>a.getAttribute(\"href\")?.replace(/\\/$/,\"\")).filter((x,i,a)=>x&&/^\\/f\\/books\\/\\d+\\//.test(x)&&a.indexOf(x)===i).slice(0,10);\n  const expected=[\"/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]; const inScope=expected.every(p=>ranked.includes(p));\n  const pages=await Promise.all(expected.map(p=>fetch(p,{credentials:\"include\",cache:\"no-store\"}).then(r=>r.text())));\n  const facts=pages.join(\" \");\n  const contentOk=/Christmas Carol/i.test(facts)&&/Hobbit/i.test(facts);\n  const result={task:53,status:response.ok&&inScope&&contentOk?\"PASS\":\"FAIL\",ranked,expectedAnswer:\"[\\\"The Hobbit\\\",\\\"A Christmas Carol\\\"]\"}; if (result.status === \"PASS\") {\n    console.log(\"53 answer:\", \"[\\\"The Hobbit\\\",\\\"A Christmas Carol\\\"]\");\n    return \"[\\\"The Hobbit\\\",\\\"A Christmas Carol\\\"]\";\n  }\n  console.log(\"53: FAIL\", result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

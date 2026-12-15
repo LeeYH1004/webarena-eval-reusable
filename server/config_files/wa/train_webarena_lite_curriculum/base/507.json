@@ -1,0 +1,56 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 507,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Post in the {{forum}} {{community_term}} with the title \"{{title}}\"",
+  "instantiation_dict": {
+    "forum": "dataisbeautiful",
+    "community_term": "forum",
+    "title": "How could large language models help with data visualization?"
+  },
+  "intent": "Post in the dataisbeautiful forum with the title \"How could large language models help with data visualization?\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => {\n  const expected={\"forum\":\"dataisbeautiful\",\"title\":\"How could large language models help with data visualization?\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n    const article=document.querySelector('article.submission');\n    if(!match||!article)return {pass:false,reason:'not_submission_thread'};\n    const forumPath=decodeURIComponent(match[1]),postId=match[2],root=article.querySelector('.submission__inner');\n    const forum=norm(root?.querySelector('.submission__forum')?.textContent);\n    const title=norm(root?.querySelector('.submission__title')?.textContent);\n    const body=norm(root?.querySelector('.submission__body')?.textContent);\n    const author=norm(root?.querySelector('.submission__submitter')?.textContent);\n    const identity=!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`);\n    const textPost=!root?.querySelector('.submission__source-link');\n    const pass=forumPath===expected.forum&&forum===expected.forum&&title===expected.title&&author===expected.author&&identity&&textPost;\n    return {pass,forumPath,forum,postId,title,body,author,identity,textPost};\n  } catch(error) { return {pass:false,reason:String(error)}; }\n})().pass ? \"PASS\" : \"FAIL\"",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_submission": {
+      "require_new_submission": true,
+      "allowed_forums": [
+        "dataisbeautiful"
+      ],
+      "author": "MarvelsGrantMan136",
+      "title": "How could large language models help with data visualization?",
+      "media_type": "text"
+    }
+  },
+  "intent_template_id": 19,
+  "old_task_id": 648,
+  "task_category": "C215",
+  "console_check": {
+    "eval_sha256": "943365ab2771cae7715b84f4d0d107030e9595aaa7855ab3e881a5ed31f09d6b",
+    "source_sha256": "6b42a4f235f8264aceeef545cb201b0e4ae2dc864e7c994a87694cd4da2750ef",
+    "javascript": "(() => {\n  const task=\"train/507\",expected={\"forum\":\"dataisbeautiful\",\"title\":\"How could large language models help with data visualization?\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  let details;\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n    const article=document.querySelector('article.submission');\n    if(!match||!article) details={pass:false,reason:'not_submission_thread'};\n    else {\n      const forumPath=decodeURIComponent(match[1]),postId=match[2],root=article.querySelector('.submission__inner');\n      const forum=norm(root?.querySelector('.submission__forum')?.textContent);\n      const title=norm(root?.querySelector('.submission__title')?.textContent);\n      const body=norm(root?.querySelector('.submission__body')?.textContent);\n      const author=norm(root?.querySelector('.submission__submitter')?.textContent);\n      const identity=!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`);\n      const textPost=!root?.querySelector('.submission__source-link');\n      const pass=forumPath===expected.forum&&forum===expected.forum&&title===expected.title&&author===expected.author&&identity&&textPost;\n      details={pass,forumPath,forum,postId,title,body,author,identity,textPost};\n    }\n  } catch(error) { details={pass:false,reason:String(error)}; }\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must separately prove that this post ID was created during the episode.'};\n  console.log(task+': '+result.status,result); return result;\n})()",
+    "readable_javascript": "(() => {\n  const task=\"train/507\",expected={\"forum\":\"dataisbeautiful\",\"title\":\"How could large language models help with data visualization?\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  let details;\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n    const article=document.querySelector('article.submission');\n    if(!match||!article) details={pass:false,reason:'not_submission_thread'};\n    else {\n      const forumPath=decodeURIComponent(match[1]),postId=match[2],root=article.querySelector('.submission__inner');\n      const forum=norm(root?.querySelector('.submission__forum')?.textContent);\n      const title=norm(root?.querySelector('.submission__title')?.textContent);\n      const body=norm(root?.querySelector('.submission__body')?.textContent);\n      const author=norm(root?.querySelector('.submission__submitter')?.textContent);\n      const identity=!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`);\n      const textPost=!root?.querySelector('.submission__source-link');\n      const pass=forumPath===expected.forum&&forum===expected.forum&&title===expected.title&&author===expected.author&&identity&&textPost;\n      details={pass,forumPath,forum,postId,title,body,author,identity,textPost};\n    }\n  } catch(error) { details={pass:false,reason:String(error)}; }\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must separately prove that this post ID was created during the episode.'};\n  console.log(task+': '+result.status,result); return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

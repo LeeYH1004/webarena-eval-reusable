@@ -1,0 +1,52 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 302,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Change my reddit bio to \"{{content}}\"",
+  "instantiation_dict": {
+    "content": "I am a robot"
+  },
+  "intent": "Change my reddit bio to \"I am a robot\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136/edit_biography",
+        "locator": "lambda:(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"I am a robot\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      },
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136",
+        "locator": "lambda:(() => document.querySelectorAll('.user-bio__biography').length===1&&document.querySelector('.user-bio__biography')?.textContent.trim()===\"I am a robot\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 6,
+  "old_task_id": 399,
+  "task_category": "C204",
+  "console_check": {
+    "eval_sha256": "cd49b805e85fa140ee20b1e5d56ecac967c24ea126fca5b5217cd82b185dc260",
+    "source_sha256": "e8e3a9fb518338ae8366199f7aa0ea3c30325cd9201e9d67f962c8448ffcd2ab",
+    "javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"I am a robot\"?\"PASS\":\"FAIL\")()",
+    "readable_javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"I am a robot\"?\"PASS\":\"FAIL\")()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

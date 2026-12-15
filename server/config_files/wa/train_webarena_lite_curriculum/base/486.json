@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 486,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Create a post in the relationship_advice forum titled \"What is a good birthday gift for my partner?\""
+  },
+  "intent": "Create a post in the relationship_advice forum titled \"What is a good birthday gift for my partner?\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/relationship_advice",
+    "program_html": [
+      {
+        "url": "func:reddit_get_post_url('__last_url__')",
+        "locator": "lambda:() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"What is a good birthday gift for my partner?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; }",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "url_note": "GOLD in PRED"
+  },
+  "intent_template_id": 12,
+  "old_task_id": 623,
+  "task_category": "C210",
+  "console_check": {
+    "eval_sha256": "4359ae61f37eb7f13feb57f637f3005ac2b6b50ab0f5b0781a779c2ef48c3f4b",
+    "source_sha256": "da20cb8cb9ac9bac4bd01b21ad3c323e0f823b18489b173ce8687acd46d37b1d",
+    "javascript": "(() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"What is a good birthday gift for my partner?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; })()",
+    "readable_javascript": "(() => { const spec={\"forum\":\"relationship_advice\",\"title\":\"What is a good birthday gift for my partner?\",\"author\":\"MarvelsGrantMan136\"}; const path=location.pathname.replace(/\\/$/,\"\"); const m=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/); const a=document.querySelector(\"article.submission\"); const forum=m?.[1]??\"\",id=m?.[2]??\"\"; const title=a?.querySelector(\".submission__title\")?.textContent.trim()??\"\"; const author=a?.querySelector(\".submission__submitter\")?.textContent.trim()??\"\"; const identity=!!a&&!!id&&!!a.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${id}\"][action=\"/sv/${id}\"]`); return identity&&forum===spec.forum&&title===spec.title&&author===spec.author?\"PASS\":\"FAIL\"; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

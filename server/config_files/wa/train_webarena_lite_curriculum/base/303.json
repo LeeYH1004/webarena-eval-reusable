@@ -1,0 +1,52 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 303,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Change my reddit bio to \"{{content}}\"",
+  "instantiation_dict": {
+    "content": "Pro Python Developer with 20 years of Experience"
+  },
+  "intent": "Change my reddit bio to \"Pro Python Developer with 20 years of Experience\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136/edit_biography",
+        "locator": "lambda:(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Pro Python Developer with 20 years of Experience\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      },
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136",
+        "locator": "lambda:(() => document.querySelectorAll('.user-bio__biography').length===1&&document.querySelector('.user-bio__biography')?.textContent.trim()===\"Pro Python Developer with 20 years of Experience\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 6,
+  "old_task_id": 400,
+  "task_category": "C204",
+  "console_check": {
+    "eval_sha256": "cb58b8f62df10325697e1efac9fb0638eaa7e2065a4225c5452b6e8c0d7a247f",
+    "source_sha256": "64c81b82ebe3f52cc6f4e2af09f775188c9f6b0f159e0977125fb808ce4de021",
+    "javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Pro Python Developer with 20 years of Experience\"?\"PASS\":\"FAIL\")()",
+    "readable_javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Pro Python Developer with 20 years of Experience\"?\"PASS\":\"FAIL\")()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

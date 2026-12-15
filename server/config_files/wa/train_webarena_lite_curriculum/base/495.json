@@ -1,0 +1,55 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 495,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Create a post in the {{forum}} forum titled \"{{title}}\"",
+  "instantiation_dict": {
+    "forum": "iphone",
+    "title": "Which used iPhone would you recommend under $1000?"
+  },
+  "intent": "Create a post in the iphone forum titled \"Which used iPhone would you recommend under $1000?\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => {\n  const expected={\"allowedForums\":[\"iphone\"],\"title\":\"Which used iPhone would you recommend under $1000?\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n    const article=document.querySelector('article.submission');\n    if(!match||!article)return {pass:false,reason:'not_submission_thread'};\n    const forumPath=decodeURIComponent(match[1]);\n    const postId=match[2];\n    const root=article.querySelector('.submission__inner');\n    const forum=norm(root?.querySelector('.submission__forum')?.textContent);\n    const title=norm(root?.querySelector('.submission__title')?.textContent);\n    const postBody=norm(root?.querySelector('.submission__body')?.textContent);\n    const postAuthor=norm(root?.querySelector('.submission__submitter')?.textContent);\n    const identity=!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`);\n    const textPost=!root?.querySelector('.submission__source-link');\n    const pass=expected.allowedForums.includes(forumPath)&&forum===forumPath&&title===expected.title&&postAuthor===expected.author&&identity&&textPost;\n    return {pass,forumPath,forum,postId,title,body:postBody,author:postAuthor,identity,textPost};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})().pass ? \"PASS\" : \"FAIL\"",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_submission": {
+      "require_new_submission": true,
+      "allowed_forums": [
+        "iphone"
+      ],
+      "author": "MarvelsGrantMan136",
+      "title": "Which used iPhone would you recommend under $1000?",
+      "media_type": "text"
+    }
+  },
+  "intent_template_id": 15,
+  "old_task_id": 634,
+  "task_category": "C212",
+  "console_check": {
+    "eval_sha256": "74a58d57a9ff069ed608a502fc4b0a371d409b951dc2d02fe8b1518afb3331ab",
+    "source_sha256": "2536150bfa69676ff2845e94f1cb3b51c1cb22ccddc407c851c55e6742f4efd5",
+    "javascript": "(() => {\n  const task=\"train/495\";\n  const expected={\"allowedForums\":[\"iphone\"],\"title\":\"Which used iPhone would you recommend under $1000?\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  let details;\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n    const article=document.querySelector('article.submission');\n    if(!match||!article) details={pass:false,reason:'not_submission_thread'};\n    else {\n      const forumPath=decodeURIComponent(match[1]);\n      const postId=match[2];\n      const root=article.querySelector('.submission__inner');\n      const forum=norm(root?.querySelector('.submission__forum')?.textContent);\n      const title=norm(root?.querySelector('.submission__title')?.textContent);\n      const body=norm(root?.querySelector('.submission__body')?.textContent);\n      const author=norm(root?.querySelector('.submission__submitter')?.textContent);\n      const identity=!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`);\n      const textPost=!root?.querySelector('.submission__source-link');\n      const pass=expected.allowedForums.includes(forumPath)&&forum===forumPath&&title===expected.title&&author===expected.author&&identity&&textPost;\n      details={pass,forumPath,forum,postId,title,body,author,identity,textPost};\n    }\n  } catch(error) { details={pass:false,reason:String(error)}; }\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must separately prove that this post ID was created during the episode.'};\n  console.log(task+': '+result.status,result);\n  return result;\n})()",
+    "readable_javascript": "(() => {\n  const task=\"train/495\";\n  const expected={\"allowedForums\":[\"iphone\"],\"title\":\"Which used iPhone would you recommend under $1000?\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  let details;\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const match=path.match(/^\\/f\\/([^/]+)\\/(\\d+)(?:\\/[^/]+)?$/);\n    const article=document.querySelector('article.submission');\n    if(!match||!article) details={pass:false,reason:'not_submission_thread'};\n    else {\n      const forumPath=decodeURIComponent(match[1]);\n      const postId=match[2];\n      const root=article.querySelector('.submission__inner');\n      const forum=norm(root?.querySelector('.submission__forum')?.textContent);\n      const title=norm(root?.querySelector('.submission__title')?.textContent);\n      const body=norm(root?.querySelector('.submission__body')?.textContent);\n      const author=norm(root?.querySelector('.submission__submitter')?.textContent);\n      const identity=!!article.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${postId}\"][action=\"/sv/${postId}\"]`);\n      const textPost=!root?.querySelector('.submission__source-link');\n      const pass=expected.allowedForums.includes(forumPath)&&forum===forumPath&&title===expected.title&&author===expected.author&&identity&&textPost;\n      details={pass,forumPath,forum,postId,title,body,author,identity,textPost};\n    }\n  } catch(error) { details={pass:false,reason:String(error)}; }\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must separately prove that this post ID was created during the episode.'};\n  console.log(task+': '+result.status,result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

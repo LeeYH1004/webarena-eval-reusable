@@ -1,0 +1,24 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kubeconfig*
+models.local.yaml
+
+# Large/generated runtime and evaluation output
+model/
+runtime/
+**/runtime/
+webarena_results/
+**/webarena_results/
+**/results/episodes/
+*.jsonl
+*.jsonl.lock
+*.active.json
+*.campaign.lock
+__pycache__/
+*.py[cod]
+.DS_Store
+._*

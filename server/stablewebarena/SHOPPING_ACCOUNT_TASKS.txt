@@ -1,0 +1,80 @@
+Shopping account tasks: wishlist, default addresses and product reviews
+
+Implemented native program_html families
+C74/C76/C77 use an exact SKU allow-list from reviewed product pages. A task
+starts without an eligible wishlist item; success requires exactly one new
+eligible saved item (quantity one), preserving preexisting items. C76 includes
+all qualifying products on the declared first search page, rather than one
+arbitrarily selected reference.
+C79 reads actual default pointers and component fields, not concatenated cards.
+A role not requested must keep its original record and pointer. Contact fields
+and unrelated address-book entries must be preserved. Street separators/case
+and postal-code spacing are normalized; postal digits and region remain exact.
+C80 requires exactly one new saved review belonging to the signed-in customer,
+on the target SKU, with the specified nickname, title, body and Rating value.
+The actual site has ONE Rating row (1-5 stars). It does not have separate Price,
+Value or Quality rows. Pending moderation is a valid submission. Existing
+reviews cannot satisfy a new submission task.
+External approval of an older review may change its moderation status without
+invalidating this episode. Its content, rating and identity must still match.
+The evaluator reports Pending/Approved explicitly; public listing is not required.
+
+Runtime sequence
+1. Restore an independent, authenticated shopping snapshot for each task.
+   These snapshots must not share an active writer. Wishlist targets must be
+   absent initially; addresses must not already satisfy all requested changes.
+2. Open task.start_url and wait for Magento widgets. Review-form scaffolds must
+   start with the Reviews tab expanded and its form visible. No review is
+   prefilled or submitted by setup.
+3. Call shopping_account_state.prepare_task(page, task, new_private_path), or
+   await prepare_task_async(...), before the agent's first observation. This
+   only reads the website. Keep generated configs in the evaluator's private
+   workspace; they contain the trusted initial account state.
+4. Use that prepared JSON with the native HTMLContentExactEvaluator, or await
+   shopping_account_state.evaluate_task_async(page, prepared_task). Export
+   guards reject unprepared or metadata/locator-mismatched configurations.
+5. Restore the full isolated snapshot after the episode. These evaluator hooks
+   do not themselves restore a database and have not been wired into the
+   separately running Slime training job.
+
+Manual Console
+Install shopping-account-state (see docker/platform_changes/shopping/components/shopping-account-state/INSTALL.txt).
+Run the complete single-cell Console code, enter prepare before attempting the
+exercise, await BASELINE_CAPTURED, and enter check after it in a same-origin tab.
+Storage is keyed by task and eval digest; failed preparation clears old state.
+The browser baseline is a
+manual convenience only. It is never used by native training grading. Copy the
+safe single-line column to avoid spreadsheet semicolon/comma transformations.
+
+Default address behavior
+Magento can assign both default roles to one address record. The new
+shopping-address-isolation module scopes Change Billing/Shipping Address to the
+selected role, copying a shared record before saving when needed. Edit both
+roles separately for a two-address task. Add New Address retains the native
+explicit default checkboxes. Historical order addresses remain unchanged.
+AccountState is still read-only; AddressIsolation supplies the save behavior.
+
+C75 open-choice purchase evaluations
+shopping_transactions accepts an audited allowed_skus list for cart/order
+selection goals: exactly one item, quantity one, any valid purchase options.
+All tied eligible products are included. The snapshot's listed product price
+is the price criterion; final option-dependent prices are not silently used to
+reinterpret the intent. Checkout scaffolds seed a specific product and require
+its exact options/quantity. New orders must match the pre-episode saved default
+addresses; payment or cart state alone cannot pass an order task.
+
+Refund drafts (C78)
+shopping_refund_drafts generates native program_html + must_include checks.
+The visible Contact Us message is checked for exact bounded order/amount/SKU
+facts and explicit product/problem/refund keyword groups. Only after these
+checks pass does it return normalized fact tokens for native must_include.
+The Console now reports each missing fact and wording group instead of showing
+only INVALID. A pasted order listing lacks a refund request and the specified
+fault/reason, so it cannot pass by including the order number and amount alone.
+The native must_include tokens and accepted wording rules are unchanged.
+This is deterministic keyword
+coverage, not full semantic understanding or contradiction detection. It
+checks the current unsent form; it cannot reconstruct earlier form submissions.
+Production orchestration must prohibit Contact Us submission while this draft
+exercise runs (see shopping_refund_drafts.DraftSubmissionGuard). No audit test
+sends a Contact Us message.

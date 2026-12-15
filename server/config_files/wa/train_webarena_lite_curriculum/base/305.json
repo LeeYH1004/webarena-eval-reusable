@@ -1,0 +1,52 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 305,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Change my reddit bio to \"{{content}}\"",
+  "instantiation_dict": {
+    "content": "Awesome Prompt Artist"
+  },
+  "intent": "Change my reddit bio to \"Awesome Prompt Artist\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136/edit_biography",
+        "locator": "lambda:(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Awesome Prompt Artist\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      },
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136",
+        "locator": "lambda:(() => document.querySelectorAll('.user-bio__biography').length===1&&document.querySelector('.user-bio__biography')?.textContent.trim()===\"Awesome Prompt Artist\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 6,
+  "old_task_id": 403,
+  "task_category": "C204",
+  "console_check": {
+    "eval_sha256": "ba421861e509cc864e6e22b6531c7314b3383fe58c7f1fdcbbb4163e7b3d97b4",
+    "source_sha256": "6a1f0b0b4f8d4e99301cbfe2327676ec622cbdc989f7d01205457fcf56bad11d",
+    "javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Awesome Prompt Artist\"?\"PASS\":\"FAIL\")()",
+    "readable_javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Awesome Prompt Artist\"?\"PASS\":\"FAIL\")()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

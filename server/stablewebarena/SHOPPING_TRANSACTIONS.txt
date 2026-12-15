@@ -1,0 +1,108 @@
+Shopping transaction tasks: C73 and C84
+======================================
+
+shopping_transactions.js reads authenticated Magento pages using GET requests.
+It compares full SKU/quantity/selected-option multisets. Add-to-cart exercises
+require the exact final cart and no new order. Purchase exercises require
+exactly one order absent from the episode's initial order-ID set, matching
+items and saved billing/shipping addresses, a non-canceled order status, and
+an empty cart. Shipping/Payment exercises check the visible checkout step and
+preserve the declared cart without placing an order.
+
+Historical orders alone, a success URL alone, or a product name anywhere on
+the page cannot satisfy the purchase evaluator. The evaluator does not prove
+the agent used the search box or particular tabs. It evaluates the final
+persisted state. A site/browser error fails closed.
+
+Task templates
+--------------
+The Excel eval JSON and data/shopping_c73_checkout_20261027/tasks/*.json are
+templates. shopping_episode_baseline is null until preparation. This is an
+intentional precondition, not an unimplemented evaluator. A direct evaluation
+of an unprepared template returns NEEDS_SETUP, never PASS. The export guard
+rejects an unprepared transaction task.
+
+Use the original benchmark business data. Do not replace original reference
+orders or answers with orders added to the interactive demonstration account.
+For each transaction episode, on an isolated snapshot or exclusive account:
+
+1. Restore the episode's site snapshot and authenticate the browser.
+2. Read its seed_products and initial_checkout_step from the task preparation
+   manifest / Excel setup column. Use initialize_cart(page, seed_products,
+   isolated_site=True). This explicitly clears the isolated cart and adds the
+   seed products through the website. Never invoke it on a shared user's cart.
+3. Open start_url (all |AND| URLs for multi-tab tasks). For an initial Payment
+   step, use checkout_to_payment before handing control to the agent. For an
+   initial Shipping step, open checkout and wait until Shipping is visible.
+4. Call prepare_task(page, task_template, private_episode_config_path). It
+   checks the actual account, initial cart and historical source order, reads
+   the complete order history, then freezes a new evaluator configuration.
+5. Pass that prepared configuration to the agent environment / native judge.
+   The locator is a standalone async JavaScript expression in program_html.
+   It needs no PHP helper, additional website endpoint or LLM judgment.
+6. At episode end, evaluate the prepared config, then discard/reset the site
+   snapshot. Never reuse a prepared baseline for a different episode.
+
+Synchronous and asynchronous Playwright hooks are implemented in
+shopping_transactions.py. An async worker can call initialize_episode_async
+with its authenticated page, the task-plan entry and a new private output
+path. This prepares the cart, opens the initial tabs/checkout step, captures
+the baseline and returns the prepared task. Assign that task to the session
+before its first agent observation. At finish, await evaluate_task_async with
+the session's current page and prepared task. The initializer validates seed
+products before changing the cart and returns focus to the first start tab.
+Read-only children 332_S1, 333_S1, 334_S1, 335_S1 and 2002_S1 use this same
+initializer, which only opens their start pages and writes their unchanged
+native config. They do not need a transaction baseline, cart reset, or the
+transaction finish hook; use the ordinary native text/URL evaluator for them.
+Private episode files have mode 0600 from their first write and cannot replace
+an existing episode file. prepare_task_async is also
+available when the caller already owns snapshot/cart initialization.
+The active Slime training processes and their GitLab-only evaluator have not
+been switched to Shopping. Slime's rollout source now enforces the preparation
+barrier described in SHOPPING_EPISODE_PREPARATION.txt. The Shopping backend's
+setup/finish hooks must still use this prepared config and a
+program_html-capable native evaluator (or await the locator and require PASS).
+The explicit integration boundary is before the first agent observation and
+after its final action, not a post-hoc baseline captured after checkout.
+
+Manual browser Console
+----------------------
+Copy the entire single-line Console cell. Before attempting the task, run it
+and enter prepare. Wait for BASELINE_CAPTURED (not Promise {<pending>}) before
+performing any task action. Complete the task, then run it in any task tab with the
+same browser context and website origin and enter check. The manual baseline
+is shared through localStorage, keyed by task ID and exact eval digest. The
+localhost and 127.0.0.1 aliases are different storage origins: use one origin
+consistently for manual review. For every new attempt, run prepare again.
+A failed prepare clears the old baseline for that task/eval. Storage failures
+return STORAGE_UNAVAILABLE, never PASS. It only captures read-only evidence;
+it does not clear or populate carts. A checkout child's seeded cart must be
+prepared separately. Canceling the prompt does not score the task.
+
+This browser snapshot is for manual review only. Production scoring uses the
+trusted snapshot embedded in the evaluator-owned prepared JSON and ignores
+browser storage. Modifying localStorage or sessionStorage cannot change a
+production score.
+
+The old multi-line v1 paste with commas between const/if/return statements is
+invalid JavaScript. Current single-line cells encode the original source so
+spreadsheet clipboard formatting cannot replace its statement separators.
+
+Compatibility and evidence
+--------------------------
+Verified against Magento 2.4.6 in the disposable shopping-c73-check-20261027
+container, based on the existing UI-ready image. No changes to the live
+shopping container or the PriceRange/RatingSort/OrderAddress modules are
+required. The implementation is restricted to the benchmark origin
+localhost:8082 / 127.0.0.1:8082 and the configured benchmark account.
+
+Evidence, positive/negative native scorer checks, task definitions, and
+publication verification are in data/shopping_c73_checkout_20261027/.
+
+The 2026-10-28 follow-up exercised all 28 C73/C84 tasks through the async
+initializer and native scoring on a separate disposable instance of the
+original dataset. It included 14 actual order placements, 113 Console runs,
+cross-tab checks and negative scoring cases. Evidence and the latest task-plan
+manifest are in data/shopping_c73_c84_followup_20261028/. The disposable
+container was removed afterwards; the shared demonstration site was unchanged.

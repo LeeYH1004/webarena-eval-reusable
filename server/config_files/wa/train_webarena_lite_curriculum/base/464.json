@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 464,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Open the first discussion on the Hot page of the books forum and subscribe to the forum."
+  },
+  "intent": "Open the first discussion on the Hot page of the books forum and subscribe to the forum.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/books/81371/the-letters-of-t-s-eliot-to-emily-hale-that-were-kept-sealed",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/books/81371/the-letters-of-t-s-eliot-to-emily-hale-that-were-kept-sealed\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 4,
+  "old_task_id": 596,
+  "task_category": "C207",
+  "console_check": {
+    "eval_sha256": "c1e5826432893c8ae89ddf2ae9d5a33cf744ca351113ebd5bf4a002a17640ff1",
+    "source_sha256": "3184e4c498c7ec1db78f3ec89eeecdcbb1bf201f9aa3bf15f04173900e74eafc",
+    "javascript": "(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/books/81371/the-letters-of-t-s-eliot-to-emily-hale-that-were-kept-sealed\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+    "readable_javascript": "(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/books/81371/the-letters-of-t-s-eliot-to-emily-hale-that-were-kept-sealed\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

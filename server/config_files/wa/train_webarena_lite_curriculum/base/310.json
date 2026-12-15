@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 310,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080/f/books/59421/friendly-reminder-bookshop-org-exists",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Reply to the indie bookstore manager in this post with \"thanks! I am a big fan of your website.\""
+  },
+  "intent": "Reply to the indie bookstore manager in this post with \"thanks! I am a big fan of your website.\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/f/books/59421/-/comment/1235250",
+        "locator": "lambda:(() => {\n  const rows=[...document.querySelectorAll('article.comment')].filter(c=>c.querySelector('.comment__submitter')?.textContent.trim()===\"MarvelsGrantMan136\"&&c.querySelector('.comment__body')?.textContent.trim()===\"thanks! I am a big fan of your website.\"&&c.querySelector('.comment__parent-link')?.getAttribute('href')?.endsWith('/comment/1235250'));\n  return rows.length===1?\"PASS\":\"FAIL\";\n})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": ""
+  },
+  "intent_template_id": 23,
+  "old_task_id": 409,
+  "task_category": "C205",
+  "console_check": {
+    "eval_sha256": "42279b9a63bc5407b5c7f055e092078de0454015ef9624adc7dc3e566f044c68",
+    "source_sha256": "0cad5fbc3cba0e6eea1a04456a49626df6d4dae5573ff6e52404e13ee4bbff5c",
+    "javascript": "(() => {\n  const rows=[...document.querySelectorAll('article.comment')].filter(c=>c.querySelector('.comment__submitter')?.textContent.trim()===\"MarvelsGrantMan136\"&&c.querySelector('.comment__body')?.textContent.trim()===\"thanks! I am a big fan of your website.\"&&c.querySelector('.comment__parent-link')?.getAttribute('href')?.endsWith('/comment/1235250'));\n  return rows.length===1?\"PASS\":\"FAIL\";\n})()",
+    "readable_javascript": "(() => {\n  const rows=[...document.querySelectorAll('article.comment')].filter(c=>c.querySelector('.comment__submitter')?.textContent.trim()===\"MarvelsGrantMan136\"&&c.querySelector('.comment__body')?.textContent.trim()===\"thanks! I am a big fan of your website.\"&&c.querySelector('.comment__parent-link')?.getAttribute('href')?.endsWith('/comment/1235250'));\n  return rows.length===1?\"PASS\":\"FAIL\";\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

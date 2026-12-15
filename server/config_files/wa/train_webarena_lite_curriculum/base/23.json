@@ -1,0 +1,40 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 23,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "How many comments with {{score_condition}} were made by the user who posted most recently in the {{forum}} forum?",
+  "instantiation_dict": {
+    "forum": "DIY",
+    "score_condition": "a score of at least 1"
+  },
+  "intent": "How many comments with a score of at least 1 were made by the user who posted most recently in the DIY forum?",
+  "require_reset": false,
+  "eval": {
+    "eval_types": [
+      "string_match"
+    ],
+    "reference_answers": {
+      "exact_match": "5"
+    },
+    "reference_url": "",
+    "program_html": [],
+    "string_note": "",
+    "reference_answer_raw_annotation": "5"
+  },
+  "intent_template_id": 33,
+  "old_task_id": 29,
+  "task_category": "C200",
+  "console_check": {
+    "eval_sha256": "f59736259e54cda7e207692dceef1f79bdf5a78ea81182122fa1b86f4e2276af",
+    "source_sha256": "70749bb1b5ff98430e805b58d232a7f148cfcad7d655aa6461b819d14e437ffa",
+    "javascript": "(async () => {\n  if (location.port !== \"8080\") return {task: \"23\", status: \"INVALID_ORIGIN\", actual: location.origin};\n  const load = async (path) => {\n    const response = await fetch(path, {credentials: \"include\", cache: \"no-store\"});\n    return {ok: response.ok, doc: new DOMParser().parseFromString(await response.text(), \"text/html\")};\n  };\n  const forumResponse = await load(\"/f/DIY/new\");\n  const forumDoc = forumResponse.doc;\n  const author = forumDoc.querySelector(\"article.submission .submission__submitter\")?.textContent.trim() ?? \"\";\n  let next = `/user/${encodeURIComponent(author)}/comments?per_page=100&page=1`;\n  const comments = new Map();\n  const visited = new Set();\n  while (next && !visited.has(next) && visited.size < 50) {\n    visited.add(next);\n    const page = await load(next);\n    if (!page.ok) throw new Error(`Unable to load ${next}`);\n    for (const item of page.doc.querySelectorAll(\"article.comment\")) {\n      const href = item.querySelector(\".comment__permalink\")?.getAttribute(\"href\") ?? \"\";\n      const id = href.match(/\\/comment\\/(\\d+)/)?.[1];\n      const raw = item.querySelector(\".vote__net-score\")?.textContent.trim().replaceAll(\"\u2212\", \"-\") ?? \"\";\n      const value = Number(raw.match(/-?\\d+/)?.[0]);\n      if (id && Number.isFinite(value)) comments.set(id, value);\n    }\n    const href = page.doc.querySelector(\"nav.pagination .next a\")?.getAttribute(\"href\") ?? \"\";\n    next = href;\n  }\n  const actual = [...comments.values()].filter(value => value >= 1).length;\n  const pass = author === \"ziostraccette\" && comments.size === 7 && actual === 5;\n  const result = {task: \"23\", status: pass ? \"PASS\" : \"FAIL\", author, commentsChecked: comments.size, pagesChecked: visited.size, expected: 5, actual};\n  if (result.status === \"PASS\") {\n    console.log(\"23 answer:\", \"5\");\n    return \"5\";\n  }\n  console.log(\"23: FAIL\", result);\n  return result;\n})()",
+    "readable_javascript": "(async () => {\n  if (location.port !== \"8080\") return {task: \"23\", status: \"INVALID_ORIGIN\", actual: location.origin};\n  const load = async (path) => {\n    const response = await fetch(path, {credentials: \"include\", cache: \"no-store\"});\n    return {ok: response.ok, doc: new DOMParser().parseFromString(await response.text(), \"text/html\")};\n  };\n  const forumResponse = await load(\"/f/DIY/new\");\n  const forumDoc = forumResponse.doc;\n  const author = forumDoc.querySelector(\"article.submission .submission__submitter\")?.textContent.trim() ?? \"\";\n  let next = `/user/${encodeURIComponent(author)}/comments?per_page=100&page=1`;\n  const comments = new Map();\n  const visited = new Set();\n  while (next && !visited.has(next) && visited.size < 50) {\n    visited.add(next);\n    const page = await load(next);\n    if (!page.ok) throw new Error(`Unable to load ${next}`);\n    for (const item of page.doc.querySelectorAll(\"article.comment\")) {\n      const href = item.querySelector(\".comment__permalink\")?.getAttribute(\"href\") ?? \"\";\n      const id = href.match(/\\/comment\\/(\\d+)/)?.[1];\n      const raw = item.querySelector(\".vote__net-score\")?.textContent.trim().replaceAll(\"\u2212\", \"-\") ?? \"\";\n      const value = Number(raw.match(/-?\\d+/)?.[0]);\n      if (id && Number.isFinite(value)) comments.set(id, value);\n    }\n    const href = page.doc.querySelector(\"nav.pagination .next a\")?.getAttribute(\"href\") ?? \"\";\n    next = href;\n  }\n  const actual = [...comments.values()].filter(value => value >= 1).length;\n  const pass = author === \"ziostraccette\" && comments.size === 7 && actual === 5;\n  const result = {task: \"23\", status: pass ? \"PASS\" : \"FAIL\", author, commentsChecked: comments.size, pagesChecked: visited.size, expected: 5, actual};\n  if (result.status === \"PASS\") {\n    console.log(\"23 answer:\", \"5\");\n    return \"5\";\n  }\n  console.log(\"23: FAIL\", result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

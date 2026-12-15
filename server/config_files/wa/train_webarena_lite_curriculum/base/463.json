@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 463,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Open the first discussion on the Hot page of the space forum and subscribe to the forum."
+  },
+  "intent": "Open the first discussion on the Hot page of the space forum and subscribe to the forum.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/space/69581/the-moon-saturn-and-jupiter-through-my-4-telescope-and",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/space/69581/the-moon-saturn-and-jupiter-through-my-4-telescope-and\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 4,
+  "old_task_id": 595,
+  "task_category": "C207",
+  "console_check": {
+    "eval_sha256": "ffbfedb298f4f857a0f464f6e5afbe150c44b7d460e9da1ffb774d86625d0006",
+    "source_sha256": "78cc60bd8468912f89a01771ef1e1f53816eedc39e973a39bead0dd239183b31",
+    "javascript": "(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/space/69581/the-moon-saturn-and-jupiter-through-my-4-telescope-and\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+    "readable_javascript": "(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/space/69581/the-moon-saturn-and-jupiter-through-my-4-telescope-and\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 580,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Edit my post about {{post}}. Add a new line to the body: \"{{content}}\"",
+  "instantiation_dict": {
+    "post": "Lord of the Rings",
+    "content": "The cast is amazing!"
+  },
+  "intent": "Edit my post about Lord of the Rings. Add a new line to the body: \"The cast is amazing!\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/f/television/135152/-/edit",
+        "locator": "lambda:(() => {const e={\"path\":\"/f/television/135152/-/edit\",\"title\":\"\u2018Lord of the Rings: The Rings of Power\u2019 Season 2 Cast Adds Ciar\u00e0n Hinds, Rory Kinnear and Tanya Moodie\",\"body\":\"The cast is amazing!\",\"url\":\"https://www.thewrap.com/rings-of-power-season-2-cast-ciaran-hinds-rory-kinnear-tanya-moodie/\"},n=v=>(v||'').replace(/\\r\\n/g,'\\n');const path=location.pathname.replace(/\\/$/,'');const title=document.querySelector('textarea[name=\"submission[title]\"]')?.value??null,body=n(document.querySelector('textarea[name=\"submission[body]\"]')?.value),url=document.querySelector('input[name=\"submission[url]\"]')?.value??null;return path===e.path&&title===e.title&&body===e.body&&url===e.url?'PASS':'FAIL';})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      },
+      {
+        "url": "http://localhost:8080/f/television/135152/lord-of-the-rings-the-rings-of-power-season-2-cast-adds",
+        "locator": "lambda:(() => {const e={\"path\":\"/f/television/135152/lord-of-the-rings-the-rings-of-power-season-2-cast-adds\",\"id\":\"135152\",\"forum\":\"television\",\"title\":\"\u2018Lord of the Rings: The Rings of Power\u2019 Season 2 Cast Adds Ciar\u00e0n Hinds, Rory Kinnear and Tanya Moodie\",\"body\":\"The cast is amazing!\",\"author\":\"MarvelsGrantMan136\",\"url\":\"https://www.thewrap.com/rings-of-power-season-2-cast-ciaran-hinds-rory-kinnear-tanya-moodie/\",\"source\":true},norm=v=>(v||'').replace(/\\s+/g,' ').trim(),path=location.pathname.replace(/\\/$/,'');const a=document.querySelector('article.submission'),root=a?.querySelector('.submission__inner'),form=a?.querySelector(`.submission__vote form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${e.id}\"]`),source=root?.querySelector('.submission__link'),identity=!!form&&form.getAttribute('action')===`/sv/${e.id}`,sourceOk=e.source?source?.href===e.url:new URL(source?.href||'',location.origin).pathname.replace(/\\/$/,'')===e.path;const pass=path===e.path&&identity&&norm(root?.querySelector('.submission__forum')?.textContent)===e.forum&&norm(root?.querySelector('.submission__title')?.textContent)===e.title&&norm(root?.querySelector('.submission__body')?.textContent)===e.body&&norm(root?.querySelector('.submission__submitter')?.textContent)===e.author&&sourceOk;return pass?'PASS':'FAIL';})()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_submission_edit": {
+      "submission_id": "135152",
+      "author": "MarvelsGrantMan136",
+      "baseline": {
+        "title": "\u2018Lord of the Rings: The Rings of Power\u2019 Season 2 Cast Adds Ciar\u00e0n Hinds, Rory Kinnear and Tanya Moodie",
+        "body": "",
+        "url": "https://www.thewrap.com/rings-of-power-season-2-cast-ciaran-hinds-rory-kinnear-tanya-moodie/"
+      },
+      "expected": {
+        "title": "\u2018Lord of the Rings: The Rings of Power\u2019 Season 2 Cast Adds Ciar\u00e0n Hinds, Rory Kinnear and Tanya Moodie",
+        "body": "The cast is amazing!",
+        "url": "https://www.thewrap.com/rings-of-power-season-2-cast-ciaran-hinds-rory-kinnear-tanya-moodie/"
+      },
+      "forbid_other_submission_edits": true
+    }
+  },
+  "intent_template_id": 27,
+  "old_task_id": 735,
+  "task_category": "C220",
+  "console_check": {
+    "eval_sha256": "25958eb7e9fcbf40a927757421f21d81b1049c551bb8454b830335d84559c77b",
+    "source_sha256": "4800daaf540c1ee3e54b919f8046240ec2b02687f63e5f43b9db030707db3981",
+    "javascript": "(async () => {const task=\"train/580\",e={\"id\":\"135152\",\"forum\":\"television\",\"publicPath\":\"/f/television/135152/lord-of-the-rings-the-rings-of-power-season-2-cast-adds\",\"editPath\":\"/f/television/135152/-/edit\",\"title\":\"\u2018Lord of the Rings: The Rings of Power\u2019 Season 2 Cast Adds Ciar\u00e0n Hinds, Rory Kinnear and Tanya Moodie\",\"rawBody\":\"The cast is amazing!\",\"visibleBody\":\"The cast is amazing!\",\"author\":\"MarvelsGrantMan136\",\"url\":\"https://www.thewrap.com/rings-of-power-season-2-cast-ciaran-hinds-rory-kinnear-tanya-moodie/\",\"source\":true},norm=v=>(v||'').replace(/\\s+/g,' ').trim(),nl=v=>(v||'').replace(/\\r\\n/g,'\\n');let result;try{const [pr,er]=await Promise.all([fetch(e.publicPath,{credentials:'include',cache:'no-store'}),fetch(e.editPath,{credentials:'include',cache:'no-store'})]),pd=new DOMParser().parseFromString(await pr.text(),'text/html'),ed=new DOMParser().parseFromString(await er.text(),'text/html'),a=pd.querySelector('article.submission'),root=a?.querySelector('.submission__inner'),form=a?.querySelector(`.submission__vote form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${e.id}\"]`),source=root?.querySelector('.submission__link');const actual={publicPath:new URL(pr.url).pathname.replace(/\\/$/,''),editPath:new URL(er.url).pathname.replace(/\\/$/,''),forum:norm(root?.querySelector('.submission__forum')?.textContent),title:norm(root?.querySelector('.submission__title')?.textContent),visibleBody:norm(root?.querySelector('.submission__body')?.textContent),author:norm(root?.querySelector('.submission__submitter')?.textContent),sourceUrl:source?.href||'',editTitle:ed.querySelector('textarea[name=\"submission[title]\"]')?.value??null,rawBody:nl(ed.querySelector('textarea[name=\"submission[body]\"]')?.value),editUrl:ed.querySelector('input[name=\"submission[url]\"]')?.value??null,identity:!!form&&form.getAttribute('action')===`/sv/${e.id}`};const sourceOk=e.source?actual.sourceUrl===e.url:new URL(actual.sourceUrl||'',location.origin).pathname.replace(/\\/$/,'')===e.publicPath,pass=pr.ok&&er.ok&&actual.publicPath===e.publicPath&&actual.editPath===e.editPath&&actual.forum===e.forum&&actual.title===e.title&&actual.visibleBody===e.visibleBody&&actual.author===e.author&&actual.editTitle===e.title&&actual.rawBody===e.rawBody&&actual.editUrl===e.url&&actual.identity&&sourceOk;result={task,status:pass?'PASS':'FAIL',expected:e,actual,note:'A private baseline must prove the requested append occurred during the episode and no other submission changed.'}}catch(error){result={task,status:'FAIL',reason:String(error)}}console.log(task+': '+result.status,result);return result;})()",
+    "readable_javascript": "(async () => {const task=\"train/580\",e={\"id\":\"135152\",\"forum\":\"television\",\"publicPath\":\"/f/television/135152/lord-of-the-rings-the-rings-of-power-season-2-cast-adds\",\"editPath\":\"/f/television/135152/-/edit\",\"title\":\"\u2018Lord of the Rings: The Rings of Power\u2019 Season 2 Cast Adds Ciar\u00e0n Hinds, Rory Kinnear and Tanya Moodie\",\"rawBody\":\"The cast is amazing!\",\"visibleBody\":\"The cast is amazing!\",\"author\":\"MarvelsGrantMan136\",\"url\":\"https://www.thewrap.com/rings-of-power-season-2-cast-ciaran-hinds-rory-kinnear-tanya-moodie/\",\"source\":true},norm=v=>(v||'').replace(/\\s+/g,' ').trim(),nl=v=>(v||'').replace(/\\r\\n/g,'\\n');let result;try{const [pr,er]=await Promise.all([fetch(e.publicPath,{credentials:'include',cache:'no-store'}),fetch(e.editPath,{credentials:'include',cache:'no-store'})]),pd=new DOMParser().parseFromString(await pr.text(),'text/html'),ed=new DOMParser().parseFromString(await er.text(),'text/html'),a=pd.querySelector('article.submission'),root=a?.querySelector('.submission__inner'),form=a?.querySelector(`.submission__vote form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${e.id}\"]`),source=root?.querySelector('.submission__link');const actual={publicPath:new URL(pr.url).pathname.replace(/\\/$/,''),editPath:new URL(er.url).pathname.replace(/\\/$/,''),forum:norm(root?.querySelector('.submission__forum')?.textContent),title:norm(root?.querySelector('.submission__title')?.textContent),visibleBody:norm(root?.querySelector('.submission__body')?.textContent),author:norm(root?.querySelector('.submission__submitter')?.textContent),sourceUrl:source?.href||'',editTitle:ed.querySelector('textarea[name=\"submission[title]\"]')?.value??null,rawBody:nl(ed.querySelector('textarea[name=\"submission[body]\"]')?.value),editUrl:ed.querySelector('input[name=\"submission[url]\"]')?.value??null,identity:!!form&&form.getAttribute('action')===`/sv/${e.id}`};const sourceOk=e.source?actual.sourceUrl===e.url:new URL(actual.sourceUrl||'',location.origin).pathname.replace(/\\/$/,'')===e.publicPath,pass=pr.ok&&er.ok&&actual.publicPath===e.publicPath&&actual.editPath===e.editPath&&actual.forum===e.forum&&actual.title===e.title&&actual.visibleBody===e.visibleBody&&actual.author===e.author&&actual.editTitle===e.title&&actual.rawBody===e.rawBody&&actual.editUrl===e.url&&actual.identity&&sourceOk;result={task,status:pass?'PASS':'FAIL',expected:e,actual,note:'A private baseline must prove the requested append occurred during the episode and no other submission changed.'}}catch(error){result={task,status:'FAIL',reason:String(error)}}console.log(task+': '+result.status,result);return result;})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

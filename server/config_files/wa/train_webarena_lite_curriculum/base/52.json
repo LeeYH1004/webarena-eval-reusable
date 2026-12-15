@@ -1,0 +1,39 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 52,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Among the top 10 posts of all time in the books forum, which posts positively discuss one specific book? Return their URLs as a JSON array in rank order."
+  },
+  "intent": "Among the top 10 posts of all time in the books forum, which posts positively discuss one specific book? Return their URLs as a JSON array in rank order.",
+  "require_reset": false,
+  "eval": {
+    "eval_types": [
+      "string_match"
+    ],
+    "reference_answers": {
+      "exact_match": "[\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]"
+    },
+    "reference_url": "",
+    "program_html": [],
+    "string_note": "",
+    "reference_answer_raw_annotation": "[\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]"
+  },
+  "intent_template_id": 17,
+  "old_task_id": 66,
+  "task_category": "C203",
+  "console_check": {
+    "eval_sha256": "e1c00f5c21f135888c1938507214b94cf4c6a14d129ab2f5c24efb4644cdd048",
+    "source_sha256": "4bd4a15f7ba8aa58192b85279c0ff8b2c8e84be59a64786ef70e4aa21f636433",
+    "javascript": "(async () => {\n  const response=await fetch(\"/f/books/top?t=all\",{credentials:\"include\",cache:\"no-store\"});\n  const doc=new DOMParser().parseFromString(await response.text(),\"text/html\");\n  const ranked=[...doc.querySelectorAll('article.submission a[href^=\"/f/books/\"]')].map(a=>a.getAttribute(\"href\")?.replace(/\\/$/,\"\")).filter((x,i,a)=>x&&/^\\/f\\/books\\/\\d+\\//.test(x)&&a.indexOf(x)===i).slice(0,10);\n  const expected=[\"/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]; const inScope=expected.every(p=>ranked.includes(p));\n  const pages=await Promise.all(expected.map(p=>fetch(p,{credentials:\"include\",cache:\"no-store\"}).then(r=>r.text())));\n  const facts=pages.join(\" \");\n  const contentOk=/Christmas Carol/i.test(facts)&&/Hobbit/i.test(facts);\n  const result={task:52,status:response.ok&&inScope&&contentOk?\"PASS\":\"FAIL\",ranked,expectedAnswer:\"[\\\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\\\",\\\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\\\"]\"}; if (result.status === \"PASS\") {\n    console.log(\"52 answer:\", \"[\\\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\\\",\\\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\\\"]\");\n    return \"[\\\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\\\",\\\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\\\"]\";\n  }\n  console.log(\"52: FAIL\", result);\n  return result;\n})()",
+    "readable_javascript": "(async () => {\n  const response=await fetch(\"/f/books/top?t=all\",{credentials:\"include\",cache:\"no-store\"});\n  const doc=new DOMParser().parseFromString(await response.text(),\"text/html\");\n  const ranked=[...doc.querySelectorAll('article.submission a[href^=\"/f/books/\"]')].map(a=>a.getAttribute(\"href\")?.replace(/\\/$/,\"\")).filter((x,i,a)=>x&&/^\\/f\\/books\\/\\d+\\//.test(x)&&a.indexOf(x)===i).slice(0,10);\n  const expected=[\"/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\",\"/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\"]; const inScope=expected.every(p=>ranked.includes(p));\n  const pages=await Promise.all(expected.map(p=>fetch(p,{credentials:\"include\",cache:\"no-store\"}).then(r=>r.text())));\n  const facts=pages.join(\" \");\n  const contentOk=/Christmas Carol/i.test(facts)&&/Hobbit/i.test(facts);\n  const result={task:52,status:response.ok&&inScope&&contentOk?\"PASS\":\"FAIL\",ranked,expectedAnswer:\"[\\\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\\\",\\\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\\\"]\"}; if (result.status === \"PASS\") {\n    console.log(\"52 answer:\", \"[\\\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\\\",\\\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\\\"]\");\n    return \"[\\\"http://localhost:8080/f/books/17445/i-just-finished-reading-the-hobbit-to-my-6-year-old-daughter\\\",\\\"http://localhost:8080/f/books/59396/apple-books-has-a-free-audiobook-of-a-christmas-carol\\\"]\";\n  }\n  console.log(\"52: FAIL\", result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

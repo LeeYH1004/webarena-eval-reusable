@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 465,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "{{request}}",
+  "instantiation_dict": {
+    "request": "Open the first discussion on the Hot page of the consoles forum and subscribe to the forum."
+  },
+  "intent": "Open the first discussion on the Hot page of the consoles forum and subscribe to the forum.",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "url_match",
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "http://localhost:8080/f/consoles/124523/mario-anyone",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/consoles/124523/mario-anyone\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 4,
+  "old_task_id": 597,
+  "task_category": "C207",
+  "console_check": {
+    "eval_sha256": "b263b5060d9a4acfc85ab7150f85d017e388564e27ebcd00d0fe112c6fea250b",
+    "source_sha256": "b38c2e4cbee94598c15259cfc28b3f2d40e828945ec3c827e195b234d2bdf79d",
+    "javascript": "(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/consoles/124523/mario-anyone\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+    "readable_javascript": "(() => { const path=location.pathname.replace(/\\/$/,\"\"); const article=document.querySelector('article.submission'); const unsubscribe=[...document.querySelectorAll('form,button,a')].some(e=>/unsubscribe/i.test(e.textContent||'')||/unsubscribe/.test(e.getAttribute('action')||'')); return path===\"/f/consoles/124523/mario-anyone\"&&!!article&&unsubscribe?\"PASS\":\"FAIL\"; })()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

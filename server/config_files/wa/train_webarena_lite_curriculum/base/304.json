@@ -1,0 +1,52 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 304,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080",
+  "geolocation": null,
+  "intent_template": "Change my reddit bio to \"{{content}}\"",
+  "instantiation_dict": {
+    "content": "Freelance Web Developer"
+  },
+  "intent": "Change my reddit bio to \"Freelance Web Developer\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136/edit_biography",
+        "locator": "lambda:(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Freelance Web Developer\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      },
+      {
+        "url": "http://localhost:8080/user/MarvelsGrantMan136",
+        "locator": "lambda:(() => document.querySelectorAll('.user-bio__biography').length===1&&document.querySelector('.user-bio__biography')?.textContent.trim()===\"Freelance Web Developer\"?\"PASS\":\"FAIL\")()",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT"
+  },
+  "intent_template_id": 6,
+  "old_task_id": 402,
+  "task_category": "C204",
+  "console_check": {
+    "eval_sha256": "110e65fe6b75f49ec568b284144797861b258a9379b92d30e2cb1850f2c41f51",
+    "source_sha256": "2811fc3ac7d49fb9ee6e135f75d4acc4a3cbc4831b809c759d1efe21f5f5e28a",
+    "javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Freelance Web Developer\"?\"PASS\":\"FAIL\")()",
+    "readable_javascript": "(() => document.querySelector('textarea[name=\"user_biography[biography]\"]')?.value===\"Freelance Web Developer\"?\"PASS\":\"FAIL\")()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}

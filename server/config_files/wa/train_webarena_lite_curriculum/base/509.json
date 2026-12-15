@@ -1,0 +1,55 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 509,
+  "require_login": true,
+  "storage_state": "./.auth/reddit_state.json",
+  "start_url": "http://localhost:8080/f/books/59421/friendly-reminder-bookshop-org-exists",
+  "geolocation": null,
+  "intent_template": "Reply to the post with my comment \"{{content}}\"",
+  "instantiation_dict": {
+    "content": "I am a big fan of Bookshop.org."
+  },
+  "intent": "Reply to the post with my comment \"I am a big fan of Bookshop.org.\"",
+  "require_reset": true,
+  "eval": {
+    "eval_types": [
+      "program_html"
+    ],
+    "reference_answers": null,
+    "reference_url": "",
+    "program_html": [
+      {
+        "url": "last",
+        "locator": "lambda:(() => {\n  const expected={\"forum\":\"books\",\"submissionId\":\"59421\",\"content\":\"I am a big fan of Bookshop.org.\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const correctThread=new RegExp('^/f/'+expected.forum+'/'+expected.submissionId+'(?:/|$)').test(path);\n    const submission=document.querySelector('article.submission');\n    const submissionIdentity=!!submission?.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${expected.submissionId}\"][action=\"/sv/${expected.submissionId}\"]`);\n    const forum=norm(submission?.querySelector('.submission__forum')?.textContent);\n    const comments=[...document.querySelectorAll('article.comment.comment--top-level[data-level=\"1\"]')].map(article=>{\n      const id=(article.id.match(/^comment_(\\d+)$/)||[])[1]||'';\n      const row=article.querySelector(':scope > .comment__row');\n      const body=norm(row?.querySelector('.comment__body')?.textContent);\n      const author=norm(row?.querySelector('.comment__info a[href^=\"/user/\"]')?.textContent);\n      const identity=!!id&&!!row?.querySelector(`form[data-vote-route-value=\"comment_vote\"][data-vote-id-value=\"${id}\"][action=\"/cv/${id}\"]`);\n      const permalink=!!id&&!!row?.querySelector(`.comment__permalink[href*=\"/comment/${id}\"]`);\n      const hasParentLink=!!row?.querySelector('.comment__parent-link');\n      return {id,body,author,identity,permalink,hasParentLink};\n    });\n    const matches=comments.filter(comment=>comment.body===expected.content&&comment.author===expected.author&&comment.identity&&comment.permalink&&!comment.hasParentLink);\n    const pass=correctThread&&submissionIdentity&&forum===expected.forum&&matches.length===1;\n    return {pass,path,forum,submissionIdentity,matchCount:matches.length,matches};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})().pass ? 'PASS' : 'FAIL'",
+        "required_contents": {
+          "exact_match": "PASS"
+        }
+      }
+    ],
+    "string_note": "",
+    "url_note": "EXACT",
+    "stablewebarena_reddit_comment": {
+      "require_new_comment": true,
+      "submission_id": "59421",
+      "forum": "books",
+      "parent_type": "submission",
+      "parent_comment_id": null,
+      "author": "MarvelsGrantMan136",
+      "body": "I am a big fan of Bookshop.org.",
+      "exact_new_match_count": 1
+    }
+  },
+  "intent_template_id": 23,
+  "old_task_id": 650,
+  "task_category": "C216",
+  "console_check": {
+    "eval_sha256": "6d7010287fbd48c4af4c8900594fb48d1737f4a6d9cc38e69f302ebe8d634139",
+    "source_sha256": "634d544fd5ec2766e2e162c83a6d023c9f2881fcf3fbfc7fff058726561c2493",
+    "javascript": "(() => {\n  const task=\"train/509\";\n  const expected={\"forum\":\"books\",\"submissionId\":\"59421\",\"content\":\"I am a big fan of Bookshop.org.\",\"author\":\"MarvelsGrantMan136\"};\n  const details=(() => {\n  const expected={\"forum\":\"books\",\"submissionId\":\"59421\",\"content\":\"I am a big fan of Bookshop.org.\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const correctThread=new RegExp('^/f/'+expected.forum+'/'+expected.submissionId+'(?:/|$)').test(path);\n    const submission=document.querySelector('article.submission');\n    const submissionIdentity=!!submission?.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${expected.submissionId}\"][action=\"/sv/${expected.submissionId}\"]`);\n    const forum=norm(submission?.querySelector('.submission__forum')?.textContent);\n    const comments=[...document.querySelectorAll('article.comment.comment--top-level[data-level=\"1\"]')].map(article=>{\n      const id=(article.id.match(/^comment_(\\d+)$/)||[])[1]||'';\n      const row=article.querySelector(':scope > .comment__row');\n      const body=norm(row?.querySelector('.comment__body')?.textContent);\n      const author=norm(row?.querySelector('.comment__info a[href^=\"/user/\"]')?.textContent);\n      const identity=!!id&&!!row?.querySelector(`form[data-vote-route-value=\"comment_vote\"][data-vote-id-value=\"${id}\"][action=\"/cv/${id}\"]`);\n      const permalink=!!id&&!!row?.querySelector(`.comment__permalink[href*=\"/comment/${id}\"]`);\n      const hasParentLink=!!row?.querySelector('.comment__parent-link');\n      return {id,body,author,identity,permalink,hasParentLink};\n    });\n    const matches=comments.filter(comment=>comment.body===expected.content&&comment.author===expected.author&&comment.identity&&comment.permalink&&!comment.hasParentLink);\n    const pass=correctThread&&submissionIdentity&&forum===expected.forum&&matches.length===1;\n    return {pass,path,forum,submissionIdentity,matchCount:matches.length,matches};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})();\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must prove that exactly one matching top-level comment was newly created and that its stored raw body is exact.'};\n  console.log(task+': '+result.status,result);\n  return result;\n})()",
+    "readable_javascript": "(() => {\n  const task=\"train/509\";\n  const expected={\"forum\":\"books\",\"submissionId\":\"59421\",\"content\":\"I am a big fan of Bookshop.org.\",\"author\":\"MarvelsGrantMan136\"};\n  const details=(() => {\n  const expected={\"forum\":\"books\",\"submissionId\":\"59421\",\"content\":\"I am a big fan of Bookshop.org.\",\"author\":\"MarvelsGrantMan136\"};\n  const norm=value=>(value||'').replace(/\\s+/g,' ').trim();\n  try {\n    const path=location.pathname.replace(/\\/$/,'');\n    const correctThread=new RegExp('^/f/'+expected.forum+'/'+expected.submissionId+'(?:/|$)').test(path);\n    const submission=document.querySelector('article.submission');\n    const submissionIdentity=!!submission?.querySelector(`form[data-vote-route-value=\"submission_vote\"][data-vote-id-value=\"${expected.submissionId}\"][action=\"/sv/${expected.submissionId}\"]`);\n    const forum=norm(submission?.querySelector('.submission__forum')?.textContent);\n    const comments=[...document.querySelectorAll('article.comment.comment--top-level[data-level=\"1\"]')].map(article=>{\n      const id=(article.id.match(/^comment_(\\d+)$/)||[])[1]||'';\n      const row=article.querySelector(':scope > .comment__row');\n      const body=norm(row?.querySelector('.comment__body')?.textContent);\n      const author=norm(row?.querySelector('.comment__info a[href^=\"/user/\"]')?.textContent);\n      const identity=!!id&&!!row?.querySelector(`form[data-vote-route-value=\"comment_vote\"][data-vote-id-value=\"${id}\"][action=\"/cv/${id}\"]`);\n      const permalink=!!id&&!!row?.querySelector(`.comment__permalink[href*=\"/comment/${id}\"]`);\n      const hasParentLink=!!row?.querySelector('.comment__parent-link');\n      return {id,body,author,identity,permalink,hasParentLink};\n    });\n    const matches=comments.filter(comment=>comment.body===expected.content&&comment.author===expected.author&&comment.identity&&comment.permalink&&!comment.hasParentLink);\n    const pass=correctThread&&submissionIdentity&&forum===expected.forum&&matches.length===1;\n    return {pass,path,forum,submissionIdentity,matchCount:matches.length,matches};\n  } catch(error) {\n    return {pass:false,reason:String(error)};\n  }\n})();\n  const result={task,status:details.pass?'PASS':'FAIL',...details,expected,note:'A private fresh-snapshot baseline must prove that exactly one matching top-level comment was newly created and that its stored raw body is exact.'};\n  console.log(task+': '+result.status,result);\n  return result;\n})()",
+    "review_only": true,
+    "usage": "Manual browser review only. Never include this field or eval in the policy prompt."
+  }
+}
